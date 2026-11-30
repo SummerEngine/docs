@@ -273,7 +273,7 @@ export function routerPages(registry, policy, list = null) {
       "---",
       'title: "Summer Router limits and caps"',
       'sidebarTitle: "Limits and caps"',
-      `description: ${fm(`Every game starts with spend caps and rate limits: ${usd(policy.default_player_day_micro_usd)} per player per day, ${usd(policy.default_game_day_micro_usd)} per game per day, ${policy.default_player_calls_per_minute} calls a minute per player. Change them per game in Studio.`)}`,
+      `description: ${fm(`Every game starts with spend caps and rate limits: \\${usd(policy.default_player_day_micro_usd)} per player per day, \\${usd(policy.default_game_day_micro_usd)} per game per day, ${policy.default_player_calls_per_minute} calls a minute per player. Change them per game in Studio.`)}`,
       'icon: "gauge"',
       "generated: true",
       "generator: scripts/api",

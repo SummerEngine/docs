@@ -803,7 +803,7 @@ function indexLines(node, depth, out) {
     if (typeof page === "string") {
       const { title, description } = frontmatter(page);
       const url = `${DOCS_URL}/${page === "index" ? "index" : page}.md`;
-      out.push(`- [${title ?? page}](${url})${description ? `: ${description}` : ""}`);
+      out.push(`- [${title ?? page}](${url})${description ? `: ${description.replace(/\\(?=\$\d)/g, "")}` : ""}`);
     } else {
       out.push("", `${"#".repeat(Math.min(depth, 6))} ${page.group}`, "");
       indexLines(page, depth + 1, out);
