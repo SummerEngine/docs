@@ -17,9 +17,6 @@
   "appearance": {
     "default": "system"
   },
-  "styling": {
-    "latex": false
-  },
   "background": {
     "color": {
       "light": "#ffffff",

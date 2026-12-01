@@ -75,7 +75,7 @@
 
 - [Sign In to Summer Engine and Connect Your Agent](https://docs.summerengine.com/essentials/authentication.md): Create a Summer account and sign in to Summer Engine and your AI agent. There is no API key: your agent signs in with your Summer account in the browser.
 - [Summer Engine Account and Billing](https://docs.summerengine.com/essentials/account-billing.md): Manage your Summer Engine plan, invoices, credits, auto top-up and on-demand spend limits from Billing in Summer Studio, with Stripe for payments.
-- [Summer Engine Pricing and Plans](https://docs.summerengine.com/essentials/pricing.md): Summer Engine plans: Free, Pro $20/mo, Pro+ $60/mo and Ultra $200/mo. The desktop app and local MCP stay free; paid plans raise hosted AI limits.
+- [Summer Engine Pricing and Plans](https://docs.summerengine.com/essentials/pricing.md): Summer Engine plans: Free, Pro ($20/mo), Pro+ and Ultra. The desktop app and local MCP stay free; paid plans raise hosted AI limits.
 - [Your First AI Chat in Summer Engine](https://docs.summerengine.com/essentials/first-chat.md): Use Summer Agent, the chat inside Summer Engine, to add objects, change properties and write scripts by describing what you want in plain words.
 - [Summer Engine FAQ](https://docs.summerengine.com/essentials/faq.md): Answers to common Summer Engine questions: what it is, pricing, AI models, multiplayer, existing projects, privacy, publishing to Steam and mobile.
 
@@ -433,7 +433,7 @@
 
 ### Run your game
 
-- [Summer Router limits and caps](https://docs.summerengine.com/router/limits.md): Every game starts with spend caps and rate limits: $5 per player per day, $100 per game per day, 30 calls a minute per player. Change them per game in Studio.
+- [Summer Router limits and caps](https://docs.summerengine.com/router/limits.md): Every game starts with default spend caps and rate limits, per player and per game. Change them per game in Studio.
 - [Summer Router errors](https://docs.summerengine.com/router/errors.md): Every Summer Router refusal has one stable tag, a one-line fix and a docs link, and the game keeps running. Each tag, its status and what to do.
 
 ## MCP
@@ -547,7 +547,7 @@
 ### Account & Support
 
 - [Is my code safe with Summer Engine?](https://docs.summerengine.com/knowledge-base/privacy-and-code-safety.md): How Summer Engine handles your code: encrypted in transit and at rest, never sold, and sent to AI providers only to answer you. The Privacy Policy sets training use.
-- [Is Summer Engine free?](https://docs.summerengine.com/knowledge-base/pricing.md): Yes. The Summer Engine desktop app and local MCP are free. Paid plans (Pro $20/mo, Pro+ $60/mo, Ultra $200/mo) raise hosted Summer AI limits.
+- [Is Summer Engine free?](https://docs.summerengine.com/knowledge-base/pricing.md): Yes. The Summer Engine desktop app and local MCP are free. Paid plans (Pro at $20/mo, Pro+ and Ultra) raise hosted Summer AI limits.
 - [How do I get support for Summer Engine?](https://docs.summerengine.com/knowledge-base/support.md): Ask in the Summer Discord first for the fastest reply. For concrete help, email support@summerengine.com or founders@summerengine.com.
 - [How do I get started with no game dev experience?](https://docs.summerengine.com/knowledge-base/no-experience.md): Make your first game with no experience: install Summer Engine for free, create a project and describe the game. The AI agent writes the code and builds it.
 - [How do I publish a Summer Engine game on Steam?](https://docs.summerengine.com/knowledge-base/publish-steam.md): Publish a Summer Engine game on Steam: export a Windows or macOS build, pay the $100 Steam Direct fee, set up the store page, upload and pass review.
