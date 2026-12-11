@@ -1,7 +1,7 @@
 ---
 title: "Summer Engine Changelog"
 sidebarTitle: "Changelog"
-description: "Every Summer Engine release, newest first: the desktop app for macOS and Windows, the summer-engine MCP and CLI, and the Summer SDK."
+description: "Every Summer Engine release, newest first: the desktop editor for macOS, Windows and Linux, the summer-engine MCP and CLI, and the Summer SDK."
 icon: "history"
 "og:image": "https://docs.summerengine.com/images/og/changelog-overview.jpg"
 "twitter:image": "https://docs.summerengine.com/images/og/changelog-overview.jpg"
@@ -10,6 +10,226 @@ icon: "history"
 {/* Authors: Review entries using the public release notes standard at https://github.com/SummerEngine/summer/blob/main/docs/PUBLIC_RELEASE_NOTES.md */}
 
 Every Summer release, newest first: the Summer desktop app, the `summer-engine` MCP and CLI, and the Summer SDK. Filter by tag to see one of them.
+
+<Update label="Desktop 1.0.18" description="December 10, 2026" tags={["Desktop app"]}>
+
+## Autoloads survive a Play restart
+
+A game that uses a GDScript autoload can now move from Edit to Play and restart Play without losing its singleton.
+
+[Full 1.0.18 release notes](https://www.summerengine.com/changelog/1.0.18)
+
+</Update>
+
+<Update label="Desktop 1.0.17" description="December 10, 2026" tags={["Desktop app"]}>
+
+## Resume a Gemini Neon chat after an empty reply
+
+Open a new Gemini Neon chat or continue an older one. If the first request failed before Gemini returned anything, you can send your next message in the same thread.
+
+[Full 1.0.17 release notes](https://www.summerengine.com/changelog/1.0.17)
+
+</Update>
+
+<Update label="Desktop 1.0.16" description="December 10, 2026" tags={["Desktop app"]}>
+
+## Send a screenshot without losing your prompt
+
+You can ask Summer about a high-resolution screenshot or attach several images to one message. The editor resizes large images to fit the request and keeps the words you typed.
+
+[Full 1.0.16 release notes](https://www.summerengine.com/changelog/1.0.16)
+
+</Update>
+
+<Update label="Desktop 1.0.15" description="December 10, 2026" tags={["Desktop app"]}>
+
+## See your game camera when you press Play
+
+A 3D game whose first `Camera3D` uses the default settings now opens on that camera in embedded Play. This fixes a grey screen that could appear even when the game ran correctly in its own window.
+
+[Full 1.0.15 release notes](https://www.summerengine.com/changelog/1.0.15)
+
+</Update>
+
+<Update label="Desktop 1.0.14" description="December 10, 2026" tags={["Desktop app"]}>
+
+## Keep Gemini working through tool calls
+
+Gemini can continue reasoning after it calls an editor tool. Previously, the next request could fail and end the turn.
+
+[Full 1.0.14 release notes](https://www.summerengine.com/changelog/1.0.14)
+
+</Update>
+
+<Update label="Desktop 1.0.13" description="December 10, 2026" tags={["Desktop app"]}>
+
+## Recover the editor connection after an update
+
+If two editor windows reconnect during an update, they can share the recovered background service. An older window now tells you when its editor needs updating.
+
+[Full 1.0.13 release notes](https://www.summerengine.com/changelog/1.0.13)
+
+</Update>
+
+<Update label="Desktop 1.0.12" description="December 10, 2026" tags={["Desktop app"]}>
+
+## Switch between Play and Edit faster in beta
+
+The 1.0.12 beta reused an unchanged scene when you switched between Play and Edit. Its changes reached stable in 1.0.13.
+
+[Full 1.0.12 release notes](https://www.summerengine.com/changelog/1.0.12)
+
+</Update>
+
+<Update label="Desktop 1.0.11" description="December 10, 2026" tags={["Desktop app"]}>
+
+## Open the right scene in older projects
+
+Open a game whose start scene is in a subfolder or identified by a resource ID. Scene View and Windowed Play now find the project’s configured scene.
+
+[Full 1.0.11 release notes](https://www.summerengine.com/changelog/1.0.11)
+
+</Update>
+
+<Update label="Desktop 1.0.10" description="December 10, 2026" tags={["Desktop app"]}>
+
+## Find your existing games in the new editor
+
+The Projects sidebar automatically picks up games from the 0.7.x and 0.8.x desktop editors on macOS, Windows and Linux, including games stored outside the default folders.
+
+[Full 1.0.10 release notes](https://www.summerengine.com/changelog/1.0.10)
+
+</Update>
+
+<Update label="Desktop 1.0.9" description="December 10, 2026" tags={["Desktop app"]}>
+
+## Project list import (canceled build)
+
+The 1.0.9 build was canceled before distribution. Its project import and Three.js dragging fixes shipped in 1.0.10.
+
+[Full 1.0.9 release notes](https://www.summerengine.com/changelog/1.0.9)
+
+</Update>
+
+<Update label="Desktop 1.0.8" description="December 10, 2026" tags={["Desktop app"]}>
+
+## Reopen a running preview on Windows
+
+Closing and reopening the editor on Windows now reconnects to the running preview window. Repeated Vulkan errors also leave room in the console for messages from your game.
+
+[Full 1.0.8 release notes](https://www.summerengine.com/changelog/1.0.8)
+
+</Update>
+
+<Update label="Desktop 1.0.7" description="December 10, 2026" tags={["Desktop app"]}>
+
+## Bring your old projects into the native editor
+
+The stable update finds games in both Summer project folders and opens them in place. Mac users on the previous desktop app can update directly to the native editor.
+
+[Full 1.0.7 release notes](https://www.summerengine.com/changelog/1.0.7)
+
+</Update>
+
+<Update label="Desktop 1.0.6" description="December 10, 2026" tags={["Desktop app"]}>
+
+## Watch the intro in the launcher window
+
+In the 1.0.6 beta, the first-launch film stayed in the launcher and faded into sign-in at the same window size. These changes reached stable in 1.0.7.
+
+[Full 1.0.6 release notes](https://www.summerengine.com/changelog/1.0.6)
+
+</Update>
+
+<Update label="Desktop 1.0.5" description="December 10, 2026" tags={["Desktop app"]}>
+
+## Legacy project discovery (canceled build)
+
+The 1.0.5 build was canceled before distribution. Its project discovery and Three.js setup changes reached beta in 1.0.6 and stable in 1.0.7.
+
+[Full 1.0.5 release notes](https://www.summerengine.com/changelog/1.0.5)
+
+</Update>
+
+<Update label="Desktop 1.0.4" description="December 9, 2026" tags={["Desktop app"]}>
+
+## Move your existing games to the native editor
+
+Mac and Windows users could update directly from 0.8.x and reopen existing projects in the native editor. New Three.js projects started in Chat and revealed the stage when the first scene was ready.
+
+[Full 1.0.4 release notes](https://www.summerengine.com/changelog/1.0.4)
+
+</Update>
+
+<Update label="Desktop 1.0.3" description="December 9, 2026" tags={["Desktop app"]}>
+
+## Start with your own projects
+
+A fresh install opens without adding the 3D Orbit Sandbox or test projects to your sidebar. Focus Mode keeps the game at its original size when the border appears.
+
+[Full 1.0.3 release notes](https://www.summerengine.com/changelog/1.0.3)
+
+</Update>
+
+<Update label="Desktop 1.0.2" description="December 9, 2026" tags={["Desktop app"]}>
+
+## Control the Windows window from the toolbar
+
+On Windows, you can minimize, maximize, restore and close Summer from the editor toolbar.
+
+[Full 1.0.2 release notes](https://www.summerengine.com/changelog/1.0.2)
+
+</Update>
+
+<Update label="Desktop 1.0.1" description="December 9, 2026" tags={["Desktop app"]}>
+
+## Tune gameplay while it runs
+
+Drag a Tuning slider in the Inspector during Play to see the effect on the running game. Those trial values last for the play session.
+
+[Full 1.0.1 release notes](https://www.summerengine.com/changelog/1.0.1)
+
+</Update>
+
+<Update label="Desktop 1.0.0" description="December 9, 2026" tags={["Desktop app"]}>
+
+## Install the native editor from a setup package
+
+The 1.0.0 tag switched the desktop download feed to prefer setup installers. The beta channel received this build, and the next stable update was 1.0.1.
+
+[Full 1.0.0 release notes](https://www.summerengine.com/changelog/1.0.0)
+
+</Update>
+
+<Update label="Desktop 0.9.0" description="December 9, 2026" tags={["Desktop app"]}>
+
+## Tune game properties in the Inspector
+
+The first stable build of the new editor lets you expose GDScript properties in the Inspector. Group exported variables under `@export_group("Summer")` to give them a place in Tuning.
+
+[Full 0.9.0 release notes](https://www.summerengine.com/changelog/0.9.0)
+
+</Update>
+
+<Update label="Desktop 0.9.0-beta.8" description="December 9, 2026" tags={["Desktop app"]}>
+
+## Install export templates while building
+
+In this beta, you can open Export Build, install missing desktop templates and follow the download in the same dialog. The editor checks the selected platform before building.
+
+[Full 0.9.0-beta.8 release notes](https://www.summerengine.com/changelog/0.9.0-beta.8)
+
+</Update>
+
+<Update label="Desktop 0.9.0-beta.4" description="December 7, 2026" tags={["Desktop app"]}>
+
+## Try the native Summer Studio Editor
+
+The first public beta brought Summer Studio Editor to macOS, Windows and Linux. Open a Summer Engine or Three.js game and switch between its 3D view, 2D view and Play in one window.
+
+[Full 0.9.0-beta.4 release notes](https://www.summerengine.com/changelog/0.9.0-beta.4)
+
+</Update>
 
 <Update label="Desktop 0.8.7" description="November 17, 2026" tags={["Desktop app"]}>
 

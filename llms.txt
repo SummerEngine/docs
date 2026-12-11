@@ -554,7 +554,7 @@
 - [How do I export to mobile (iOS and Android)?](https://docs.summerengine.com/knowledge-base/export-mobile.md): Export a Summer Engine game to iOS and Android: enable ETC2/ASTC textures, add an export preset and set up signing. iOS needs a Mac and an Apple Developer account.
 
 ## Changelog
-- [Summer Engine Changelog](https://docs.summerengine.com/changelog/overview.md): Every Summer Engine release, newest first: the desktop app for macOS and Windows, the summer-engine MCP and CLI, and the Summer SDK.
+- [Summer Engine Changelog](https://docs.summerengine.com/changelog/overview.md): Every Summer Engine release, newest first: the desktop editor for macOS, Windows and Linux, the summer-engine MCP and CLI, and the Summer SDK.
 
 ## Security
 
