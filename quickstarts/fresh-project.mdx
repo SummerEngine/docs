@@ -1,93 +1,58 @@
 ---
-title: "Quickstart: make your first game in the Summer app"
-sidebarTitle: "Quickstart: Summer app"
-description: "Install Summer on Windows or Mac, sign in, and describe your game. Summer's agent builds it next to the editor, plays it to check its work, and you play it in minutes."
+title: "Make your first game in Summer Engine"
+sidebarTitle: "Quickstart: Summer Engine"
+description: "Install Summer Engine on Windows or Mac, create a game, and test one small change in the desktop editor."
 icon: "rocket"
 "og:image": "https://docs.summerengine.com/images/og/quickstarts-fresh-project.jpg"
 "twitter:image": "https://docs.summerengine.com/images/og/quickstarts-fresh-project.jpg"
 ---
 
-In five steps you install Summer, describe your first Summer game, and play it. Summer's agent writes the code, builds the scenes and adds the art while you watch.
+Make a Summer game where you collect five glowing relics. You’ll know it works when picking up the last relic wins the game.
+
+To create a game, use **Summer Engine** on a Windows 10 or newer PC or a Mac with Apple silicon. If you just want to play, [browse Summer Games](https://summer.games/).
 
 <Note>
-Prefer Claude Code, Codex or Cursor? Follow [Quickstart: your coding agent](/quickstarts/coding-agent) instead.
+Prefer Claude Code, Codex or Cursor? Follow [Quickstart: your coding agent](/quickstarts/coding-agent).
 </Note>
 
-**You need:** a Windows 10 or newer PC, or a Mac with Apple silicon, and a few GB of free space.
-
 <Steps>
-  <Step title="Install Summer">
-    Download Summer from [summerengine.com/download](https://www.summerengine.com/download).
+  <Step title="Install Summer Engine">
+    [Download Summer Engine](https://www.summerengine.com/download) for your computer.
 
     <Tabs>
       <Tab title="Windows">
-        Run `SummerEngine-<version>-Setup.exe`. If Windows SmartScreen shows a warning, click **More info**, then **Run anyway**.
+        Open the downloaded installer and follow the setup instructions. Launch Summer Engine.
       </Tab>
       <Tab title="macOS">
-        Open `Summer.dmg`, move **Summer** into your Applications folder and open it. When macOS asks about an app downloaded from the internet, click **Open**.
+        Open the disk image, drag the app to Applications, then open it from there.
       </Tab>
     </Tabs>
-
-    **If everything worked, you see:** Summer Engine opens on Home: **SUMMER ENGINE** and one message box.
   </Step>
   <Step title="Sign in">
-    Your browser opens the Summer sign-in page. Sign in or create a free account, and confirm with **Yes, sign in**. The Summer window continues by itself.
+    When Summer asks you to sign in, complete sign-in in your browser. Return to the desktop app to create your game.
   </Step>
-  <Step title="Pick a start">
-    The first time, before you have any games or chats, Summer offers two starts:
+  <Step title="Create a game">
+    Open the project menu and choose **New Game**. Name it **Relic Hunt**. Choose **Summer Web Game** for this example, then click **Create Game**.
 
-    - **Start with the Sun Temple** (recommended): a finished 3D world with lighting, characters and props that you remix into your own game. It downloads in the background, about 3.7 GB; the card shows its progress, and the game opens when it is ready, on a welcome card: **Make it an adventure game**, **Make it a shooter**, **Make it a horror game** or **Show me what is in this world**. Pick one and Summer starts building.
-    - **Start empty**: describe your game and Summer builds it from nothing.
-
-    Not sure what to make? Click **Find an idea together**, and Summer asks you two or three quick questions. Later, **New game** offers a starter game, the Sun Temple, an empty game and templates.
+    The project type tells Summer where the game will run. You still make the game in the desktop editor. For a native 2D or 3D project, choose **Summer Native** instead.
   </Step>
-  <Step title="Describe your game">
-    On **Start empty**, type what you want to play into **Describe the game you want to make…**. In the Sun Temple, type the next change into the chat. For example:
+  <Step title="Describe the rules">
+    Send this message in the project chat:
 
     ```text
-    Make a third-person adventure in a desert ruin. I collect five glowing relics while
-    stone guardians patrol. Show how many relics I have, and play a sound when I pick one up.
+    Make a top-down game in one room. I move with the arrow keys.
+    Add five glowing relics. When I touch one, it disappears and the
+    counter goes up by one. Show “You win!” when I collect all five.
     ```
-
-    Summer names the game, writes the code, builds the scenes and adds assets. Each step shows in the chat, such as "Adding Relic" and "Playing the game". Summer plays the game and looks at it before it says it is done.
-
-    **If everything worked, you see:** the game in the editor next to the chat, and a result with **Play** and **Fix it**.
   </Step>
-  <Step title="Play it and change it">
-    Click **Play** in the top bar (**F5** on Windows, **Cmd+R** on Mac). Then ask for the next change in plain words: "Make the guardians faster", "Add a main menu".
+  <Step title="Play it and change one thing">
+    When the game is ready, click **Play**. Collect one relic. Does the counter go from 0 to 1? Collect the other four and check for the win message.
 
-    Every turn can be undone: open the **Changes** tab and click **Undo this turn**, or choose **Rewind to here** on any message. To point at something, press **Ctrl+Shift+D** (**Cmd+Shift+D** on Mac) for Design mode and draw on the game view.
+    If something goes wrong, describe what you saw in chat. For example, “The relic disappears, but the counter stays at zero.”
+
+    Once the game works, ask for one change: “Add a sound when I collect a relic.” Play again to check it.
   </Step>
 </Steps>
-
-## Choose a project template on Windows 0.8.6
-
-To start from an existing gameplay template:
-
-1. Choose **New game** and enter a name for your project.
-2. Choose **Pick a template**.
-3. Browse or search the gallery, then select a template.
-4. Choose **Create**. Keep Summer open while it downloads and imports the project; larger templates take longer.
-
-Summer creates the template in a new project folder. It does not replace an existing game. Once the project opens, press **Play** to try it, then ask Summer to make it your own. Use **Back** in the gallery to change the project name.
-
-## Try a Web-only game on Windows 0.8.7
-
-In **New game**, choose **Web-only game**, marked **Early preview**. Choose **Blank game** or a game from the list, enter a name, then press **Create**. **Native game** remains the default for Godot projects.
-
-Your Web-only game opens in the **Web** tab beside the chat. Describe what you want to make; Summer builds the game and reloads it after changes. The first build can take a few minutes. Press **Play** to restart the game in the Web tab and use the keyboard to play.
-
-<Note>
-Web-only games are an early preview. Windows 0.8.7 supports creating and playing them locally; Web-only publishing is not available in this release.
-</Note>
-
-## Bring a World Builder project into Windows 0.8.8
-
-In **New game**, open the **World Builder** picker and select a project saved to your Summer account. Summer imports its source and assets into a new local Web-only project that you can edit. If the picker is empty, follow its instructions to sync worlds that are still saved only in your browser.
-
-You can also use a world's **Open in Summer** link. Summer asks you to confirm before it downloads or creates the local project. Cancelling leaves your projects unchanged.
-
-The imported project is a separate local copy; editing it does not replace the original world. Sign in with the account that owns the saved project.
 
 ## Next steps
 
