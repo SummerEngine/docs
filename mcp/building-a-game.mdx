@@ -7,13 +7,26 @@ icon: "gamepad-2"
 "twitter:image": "https://docs.summerengine.com/images/og/mcp-building-a-game.jpg"
 ---
 
+import EditorCheck from "/snippets/mcp-editor-check.mdx";
+
 ## For AI Agents
 
-This page is a playbook for building games with Summer Engine's MCP tools. Follow it when the user asks you to create or modify a game. The tools execute operations in the engine: scenes, nodes, properties, imports, and debugging. So you can build real games from natural language requests.
+Connect your coding agent with [local MCP](/mcp/setup). Start with the checks below before making changes.
 
-Summer Engine is the game engine built for AI. **Prerequisites:** Summer Engine must be running with a project open. If the engine is not running, a tool answers with the error code `engine_not_running` and one next step: open the project in Summer Engine (or run `npx summer-engine run <project-path>`), then retry the same call.
+<EditorCheck />
 
----
+For Summer Editor, follow this workflow.
+
+1. Ask the user what should happen in the game. Confirm the project folder and scene before editing.
+2. Use `editor_help` to find operations for the task. Send each operation through `editor_exec` with the arguments the editor documents. If an operation is missing, explain the limitation.
+3. Make a small change and check it in the editor. If a call times out, inspect the result before repeating the edit.
+4. Test the behavior in Play mode. State what you saw and which checks still need a person.
+
+For cloud work such as finding assets, use `summer_search` and `summer_call` after signing in.
+
+<Note>
+The rest of this playbook covers the **older Summer Engine**. Its scene and play tools require that engine's local API. If you use Summer Editor, follow the workflow above and [troubleshoot the connection](/mcp/setup#troubleshooting) if needed.
+</Note>
 
 ## Skills (Best-Practice Guides)
 
@@ -32,6 +45,8 @@ Read a skill at `~/.agents/skills/<name>/SKILL.md` (Cursor, Codex and most agent
 ---
 
 ## Core Workflow
+
+These examples use the older Summer Engine API.
 
 ### 0. Look It Up First
 

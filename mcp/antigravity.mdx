@@ -6,6 +6,9 @@ icon: "rocket"
 "twitter:image": "https://docs.summerengine.com/images/og/mcp-antigravity.jpg"
 ---
 
+import EditorCheck from "/snippets/mcp-editor-check.mdx";
+import EditorTroubleshooting from "/snippets/mcp-editor-troubleshooting.mdx";
+
 {/* Do not reintroduce a hardcoded MCP tool count here. The tool list grows every release and a baked-in number has already gone stale twice. */}
 
 ## Summer Engine in Antigravity
@@ -17,9 +20,9 @@ This guide covers the configuration. Setup takes about a minute.
 ## Prerequisites
 
 - **Antigravity**: Google's AI-powered IDE or the `agy` CLI
-- **Node.js 22+**: For running the MCP server
-- **Summer Engine**: Open with your project, for engine work only
-- **Sign in once**: `npx -y summer-engine@latest login`. One browser sign-in also connects the store, publishing and Grow tools
+- **Node.js 22+** to run the local MCP server
+- **Summer Editor** with your project open for local editor tools
+- For cloud tools, sign in once with `npx -y summer-engine@latest login`.
 
 ## Configuration
 
@@ -50,7 +53,7 @@ Create the file if it doesn't exist. If it already has other MCP servers, add Su
 
 <CodeGroup>
 
-```json New file (~/.gemini/config/mcp_config.json)
+```json macOS and Linux
 {
   "mcpServers": {
     "summer-engine": {
@@ -61,13 +64,12 @@ Create the file if it doesn't exist. If it already has other MCP servers, add Su
 }
 ```
 
-```json Adding to existing mcpServers
+```json Windows
 {
   "mcpServers": {
-    "other-server": { ... },
     "summer-engine": {
-      "command": "npx",
-      "args": ["-y", "summer-engine@latest", "mcp"]
+      "command": "cmd.exe",
+      "args": ["/c", "npx", "-y", "summer-engine@latest", "mcp"]
     }
   }
 }
@@ -77,15 +79,13 @@ Create the file if it doesn't exist. If it already has other MCP servers, add Su
 
 ### Step 3: Reload MCP servers
 
-In the agent panel open the MCP servers view and refresh, or restart Antigravity. The Summer Engine MCP server starts when Antigravity starts; it connects to the engine on the first tool call.
+In the agent panel open the MCP servers view and refresh, or restart Antigravity.
 
 ### Step 4: Verify
 
-Check Antigravity's MCP or AI settings to confirm "summer-engine" appears and its tools are listed. Then try a prompt:
+Check that `summer-engine` appears in Antigravity's MCP servers view.
 
-- "Use Summer Engine to add a MeshInstance3D with a BoxMesh to the scene"
-
-If the node appears in Summer Engine, the setup is working.
+<EditorCheck />
 
 ## Using Summer Engine with Antigravity
 
@@ -97,17 +97,13 @@ Once configured, the AI can use Summer Engine's tools when you ask for game-rela
 - "Run the game and capture a screenshot"
 - "Set the project's main scene to res://main.tscn"
 
-<Tip>
-**Engine tools need the engine.** Open your project in Summer Engine first, or run `npx summer-engine run` from the project directory. Asset, plan, store and publishing tools do not need it.
-</Tip>
-
 ## Troubleshooting
 
 ### "Summer Engine is not running" (`engine_not_running`)
 
-Start Summer Engine and open your project. The MCP server connects to the engine's local API on port 6550. The engine writes a token to `~/.summer/api-token` when it starts.
+<EditorTroubleshooting />
 
-Every Summer error names its code and one next step (`next`). `not_signed_in`: run `npx -y summer-engine@latest login`. `no_credits`: add credits at `https://www.summerengine.com/studio/credits`. All codes: [How Summer answers](/api-reference/mcp#errors).
+For `not_signed_in`, run `npx -y summer-engine@latest login`. For `no_credits`, [check your balance](https://www.summerengine.com/studio/credits). See [How Summer answers](/api-reference/mcp#errors).
 
 ### MCP server not appearing
 
@@ -117,7 +113,7 @@ Every Summer error names its code and one next step (`next`). `not_signed_in`: r
 
 ### Tools return errors
 
-See [Value formats](/mcp/operations/engine#value-formats) for parameter formats. Common issues: wrong node path format (`./World/Player`), invalid property values (use engine string format like `"Vector3(0, 10, 0)"`), or the game running when scene edits are attempted (stop it first with `summer_stop`).
+Ask your agent to check the operation and its arguments with `editor_help`. If `editor_exec` returns `editor_outcome_unknown`, inspect the project before repeating an edit.
 
 ## Next Steps
 

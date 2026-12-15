@@ -4,35 +4,33 @@ sidebarTitle: "Chat and AI integration"
 description: "Summer Engine has no separate chat API. Agents drive the engine and Summer's cloud through the Summer MCP: the hosted server for cloud work, the local server for the engine."
 ---
 
+import EditorCheck from "/snippets/mcp-editor-check.mdx";
+
 {/* Do not reintroduce a hardcoded MCP tool count here. The tool list grows every release and a baked-in number has already gone stale twice. */}
 
-Summer is the game engine built for AI. There is no separate chat API. Your own agent talks to Summer through the **Summer MCP** (Model Context Protocol), with the same operations everywhere.
+Connect your agent to Summer through MCP (Model Context Protocol). There is no separate chat API.
 
-## Two servers, one set of operations
+<a id="two-servers-one-set-of-operations" />
+
+## Choose a server
 
 | | Hosted MCP | Local MCP |
 |---|---|---|
 | Address or command | `https://mcp.summerengine.com/mcp` | `npx -y summer-engine@latest setup <agent> --yes` writes `summer mcp` into your agent |
-| Does | Assets, plans, the store, publishing, prices, analytics | The engine: scenes, scripts, play, screenshots, errors. After `summer login`, also every cloud operation |
+| Does | Assets, plans, the store, publishing, prices, analytics | Summer Editor operations, plus cloud tools after `summer login` |
 | Works in | Claude and ChatGPT (web, desktop and phone), Claude Code, Codex, Cursor and any MCP app with OAuth | Claude Code, Codex, Cursor, Devin Desktop, Antigravity, VS Code, Zed and [many more](/mcp/agents) |
 
 ## How the local server reaches the engine
 
-1. Summer Engine runs a local API on `localhost:6550` while a project is open. If that port is busy, it picks another and writes it to `~/.summer/api-port`.
-2. The engine writes a token to `~/.summer/api-token` on every start. The local MCP reads it. You manage no keys.
-3. Your agent calls a tool, and the change appears in the editor.
+The local MCP server runs on the same computer and user account as Summer Editor. It discovers the editor automatically. Port 6550 and the files `~/.summer/api-port` and `~/.summer/api-token` belong to the older engine. Leave them alone when connecting to Summer Editor.
+
+<EditorCheck />
 
 Cloud operations need your Summer sign-in. See [Authentication](/api-reference/authentication).
 
 ## Example: add a node
 
-When you ask your agent "Add a Camera3D to the scene", it calls:
-
-```
-summer_add_node(scenePath="res://main.tscn", parent="./", type="Camera3D", name="MainCamera")
-```
-
-The node appears in Summer Engine at once. Every call answers in one shape: [How Summer answers](/api-reference/mcp).
+Ask your agent to find the available scene operations with `editor_help`, confirm the target scene and parent, then add a Camera3D using the arguments documented by that editor. If the editor doesn't offer the operation, ask the agent to stop and explain what it found. The older `summer_add_node` tool requires the older engine API.
 
 ## Full reference
 

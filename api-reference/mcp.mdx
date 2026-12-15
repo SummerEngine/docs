@@ -9,7 +9,7 @@ icon: "plug"
 
 {/* Do not reintroduce a hardcoded MCP tool count here. The tool list grows every release and a baked-in number has already gone stale twice. */}
 
-Summer is the game engine built for AI. Every Summer operation answers in one JSON shape: on the hosted MCP (`https://mcp.summerengine.com/mcp`), on the `summer-engine` npm MCP and in the `summer` CLI (`--json`). Your agent reads `status` first. Connect your agent: [MCP setup](/mcp/setup).
+This page explains the JSON answers from [catalog operations](/mcp/operations) on MCP and in the `summer` CLI (`--json`). Read `status` first. To work in Summer Editor, start with the [local connection check](/mcp/setup#check-that-it-works) and use the help returned by `editor_help`.
 
 ## The answer
 
@@ -63,7 +63,7 @@ The list of codes is closed: a new code is a new version of the catalog.
 | `rate_limited` | Too many calls. details.retryAfterSeconds says when to try again. | `after` |
 | `no_credits` | Not enough credits for this call. | `no` |
 | `over_limit` | A plan or allowance limit was reached. | `no` |
-| `engine_not_running` | An engine operation was called and no Summer Engine is open. | `safe` |
+| `engine_not_running` | The older engine API is unavailable. Summer Editor may still be open. | `safe` |
 | `engine_lacks_op` | The open Summer Engine is too old for this operation. | `no` |
 | `unsupported` | This server cannot run the operation (an engine operation on the hosted server). | `no` |
 | `not_in_profile` | The operation exists, but this server version does not serve it. | `no` |

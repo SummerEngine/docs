@@ -6,6 +6,9 @@ icon: "message-square"
 "twitter:image": "https://docs.summerengine.com/images/og/mcp-claude-code.jpg"
 ---
 
+import EditorCheck from "/snippets/mcp-editor-check.mdx";
+import EditorTroubleshooting from "/snippets/mcp-editor-troubleshooting.mdx";
+
 {/* Do not reintroduce a hardcoded MCP tool count here. The tool list grows every release and a baked-in number has already gone stale twice. */}
 
 ## Summer Engine in Claude Code
@@ -17,9 +20,9 @@ This guide covers the configuration steps. The setup takes about a minute.
 ## Prerequisites
 
 - **Claude Code**: the CLI, the desktop app or an IDE extension
-- **Node.js 22+**: For running the MCP server
-- **Summer Engine**: Open with your project, for engine work only
-- **Sign in once**: `npx -y summer-engine@latest login`. One browser sign-in also connects the store, publishing and Grow tools
+- **Node.js 22+** to run the local MCP server
+- **Summer Editor** with your project open for local editor tools
+- For cloud tools, sign in once with `npx -y summer-engine@latest login`.
 
 ## Configuration
 
@@ -58,7 +61,7 @@ Create the file if it doesn't exist. If you already have other MCP servers confi
 
 <CodeGroup>
 
-```json New file (.mcp.json or ~/.claude.json)
+```json macOS and Linux
 {
   "mcpServers": {
     "summer-engine": {
@@ -70,14 +73,13 @@ Create the file if it doesn't exist. If you already have other MCP servers confi
 }
 ```
 
-```json Adding to existing mcpServers
+```json Windows
 {
   "mcpServers": {
-    "other-server": { ... },
     "summer-engine": {
       "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "summer-engine@latest", "mcp"]
+      "command": "cmd.exe",
+      "args": ["/c", "npx", "-y", "summer-engine@latest", "mcp"]
     }
   }
 }
@@ -85,20 +87,17 @@ Create the file if it doesn't exist. If you already have other MCP servers confi
 
 </CodeGroup>
 
-You can also let Claude Code write it: `claude mcp add summer-engine -- npx -y summer-engine@latest mcp`.
+On macOS and Linux, Claude Code can also write the entry with `claude mcp add summer-engine -- npx -y summer-engine@latest mcp`. On Windows, use the setup command in Option 1 or the Windows config above.
 
 ### Step 3: Restart Claude Code
 
-Start a new Claude Code session, or run `/mcp` to reload servers. The server starts when Claude Code starts; it connects to the engine on the first tool call.
+Start a new Claude Code session, or run `/mcp` to reload servers.
 
 ### Step 4: Verify
 
-When you start a conversation, Claude should have access to Summer Engine's tools. You can ask:
+Run `/mcp` in Claude Code and check that `summer-engine` is connected.
 
-- "Use Summer Engine to add a Camera3D to the scene"
-- "Get the scene tree from Summer Engine"
-
-If Claude says it doesn't have access to Summer Engine tools, run `/mcp` to see the server list, then check the config file path and that the JSON is valid. `summer doctor` checks the same things from the terminal.
+<EditorCheck />
 
 ## Cloud work only: connect by URL
 
@@ -122,17 +121,13 @@ Claude will use the MCP tools when your requests involve game development. You c
 - "Run the game and tell me if there are any errors in the console"
 - "Save the current scene to res://levels/level1.tscn"
 
-<Tip>
-**Engine tools need the engine.** Open your project in Summer Engine first, or run `npx summer-engine run` from the project directory. Asset, plan, store and publishing tools do not need it.
-</Tip>
-
 ## Troubleshooting
 
 ### "Summer Engine is not running" (`engine_not_running`)
 
-The MCP server couldn't connect to the engine. Start Summer Engine, open your project, and try again. The engine runs a local API on port 6550; the MCP server discovers it via `~/.summer/api-token`.
+<EditorTroubleshooting />
 
-Every Summer error names its code and one next step (`next`). `not_signed_in`: run `npx -y summer-engine@latest login`. `no_credits`: add credits at `https://www.summerengine.com/studio/credits`. All codes: [How Summer answers](/api-reference/mcp#errors).
+For `not_signed_in`, run `npx -y summer-engine@latest login`. For `no_credits`, [check your balance](https://www.summerengine.com/studio/credits). See [How Summer answers](/api-reference/mcp#errors).
 
 ### Config not loading
 
@@ -142,7 +137,7 @@ Every Summer error names its code and one next step (`next`). `not_signed_in`: r
 
 ### Claude doesn't use the tools
 
-Claude may not always choose MCP tools automatically. If you want to force their use, phrase your request explicitly: "Use the summer_add_node tool to add a DirectionalLight3D to the scene."
+Ask Claude to use the editor tools by name. For example, “Call `editor_help` to find the available scene operations. Show me the result before making changes.”
 
 ## Next Steps
 

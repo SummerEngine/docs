@@ -7,13 +7,11 @@ icon: "plug"
 "twitter:image": "https://docs.summerengine.com/images/og/mcp-overview.jpg"
 ---
 
+import EditorCheck from "/snippets/mcp-editor-check.mdx";
+
 {/* Do not reintroduce a hardcoded MCP tool count here. The tool list grows every release and a baked-in number has already gone stale twice. */}
 
-Any AI agent can build, test and publish a Summer game. Three pieces make that work, and one command sets up all three:
-
-- **The Summer MCP server** gives your agent Summer's tools: build scenes, play the game, take screenshots, make assets, publish.
-- **The `summer` command** runs the same operations from a shell, for agents that prefer commands and for your own scripts.
-- **Summer skills** are short guides your agent reads when a task matches, such as `multiplayer-project` or `publish-your-game`, so it builds the good version on the first try.
+Use **local MCP** to connect a coding agent to Summer Editor. The `summer` command sets up the connection and installs task guides called [skills](/mcp/skills).
 
 ```bash
 npx -y summer-engine@latest setup <agent> --yes
@@ -21,39 +19,44 @@ npx -y summer-engine@latest setup <agent> --yes
 
 Replace `<agent>` with `claude-code`, `codex`, `cursor` or [your agent's id](/mcp/setup#every-agent). New here? Follow [Quickstart: coding agent](/quickstarts/coding-agent).
 
+## Check your editor connection
+
+Restart your agent after setup.
+
+<EditorCheck />
+
+[Setup and troubleshooting](/mcp/setup) · [Release notes](/changelog/overview)
+
 ## Which one do I use?
 
 | You use | Set up | Your agent can |
 |---|---|---|
-| A coding agent with a terminal: Claude Code, Codex, Cursor, VS Code and 27 more | `npx -y summer-engine@latest setup <agent> --yes` | Everything: drive Summer Engine on your computer, plus every cloud operation after `summer login` |
+| A coding agent with a terminal: Claude Code, Codex, Cursor, VS Code and 27 more | `npx -y summer-engine@latest setup <agent> --yes` | Use operations offered by your open Editor and access cloud tools after `summer login` |
 | A chat app: Claude, ChatGPT, Claude Desktop | Add `https://mcp.summerengine.com/mcp` as a connector | Cloud work: assets, plans, the store page, publishing, prices, analytics |
-| A script or CI job | The `summer` command, see [CLI](/mcp/cli) | Any operation: `summer <area> <action>` |
-| An agent with a tool limit | `setup <agent> --profile engine`, or `--cli` for no MCP server | The engine tools only, or the shell only |
+| A script or CI job | The `summer` command, see [CLI](/mcp/cli) | Run CLI operations with `summer <area> <action>` |
+| An agent with a tool limit | `setup <agent> --profile engine`, or `--cli` for no MCP server | A smaller tool list, or shell commands only |
 
 ## Local and hosted MCP
 
 | | Local server | Hosted server |
 |---|---|---|
 | Runs | On your computer: `npx -y summer-engine@latest mcp` | At `https://mcp.summerengine.com/mcp` |
-| Engine work: scenes, scripts, play, screenshots | Yes | No |
+| Connect to Summer Editor | Yes, with the default v4 server and the `full` or `engine` profile | No |
 | Cloud work: assets, store, publishing, analytics | Yes, after `summer login` | Yes |
 | Sign-in | Engine work needs none. `summer login` once for cloud work | Once in the browser when you connect (OAuth) |
-| Needs | Node.js 22 or newer, and Summer Engine for engine work | Nothing to install |
+| Needs | Node.js 22 or newer, and Summer Editor for local projects | Nothing to install |
 
-One local server is enough: after you sign in, it also runs every cloud operation. The setup command writes it for you. Your agent opens your project in Summer Engine by itself when it needs the engine.
+The local server can also use cloud tools once you sign in.
 
 ## What your agent can do
 
-| Area | For example |
+| Task | Tools |
 |---|---|
-| Scene and project | Add nodes, set properties, save scenes, change project settings and input |
-| Play and check | Play the game, read errors, take screenshots of the running game, Local Play with several players |
-| Files | Read, write and patch scripts and resources in the open project |
-| Assets | Search the asset library, generate images, 3D models, sound, music and video |
-| Publish and grow | Create the game on Summer Games, fill the store page, upload builds, go live, read analytics |
-| Everything else | `summer_search` finds the operation for a job in plain words; `summer_call` runs it |
+| Work on an open project | Use `editor_help` to see what this editor supports. Send a listed operation and its arguments through `editor_exec`. |
+| Find assets, publish a build or read analytics | Use `summer_search` to find a cloud operation and `summer_call` to run it. |
+| Work with an older Summer Engine project | The original engine tools such as `summer_get_scene_tree` and `summer_play` use the older engine API. |
 
-Every operation, its input and its answer: [Operations](/mcp/operations). How answers, errors and jobs work: [How Summer answers](/api-reference/mcp).
+See the [operations catalog](/mcp/operations) for cloud and older engine calls. For Summer Editor, check the running editor's help before choosing an operation.
 
 ## You stay in control
 

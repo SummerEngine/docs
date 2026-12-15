@@ -17,6 +17,8 @@ npx -y summer-engine@latest setup <agent> --yes
 
 It writes the MCP server entry into the agent's own config file, installs the Summer skill library where that agent reads skills, and runs `summer doctor`. For every agent whose sign-in summer.games accepts (all except Claude Desktop, Visual Studio, Qoder, Rovo Dev, LM Studio and the legacy ones), it also adds the Summer Games MCP (`summer-games`, `https://mcp.summer.games/mcp`: friends, parties and messages as you) and prints the one sign-in step. `--no-games` skips it. `--cli` installs the skills with no MCP server. Every path below is what the command writes; paste the snippet yourself if you prefer to edit files by hand. Paths were checked against each product's official documentation on 2026-09-11. Where a vendor's docs are ambiguous, the section says so.
 
+After restarting your agent, [check the connection to Summer Editor](/mcp/setup#check-that-it-works) with `editor_help` and `editor_exec`.
+
 **31 active agents.** Agents marked legacy still work but warn on use.
 
 Add `--scope project` to write the project-level file instead of the user-level one where the agent has one. Add `--print` to see the snippet without writing anything, `--dry-run` to see the plan. `--channel next` points the entry at a pre-release build.
