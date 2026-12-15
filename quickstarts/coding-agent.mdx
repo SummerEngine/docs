@@ -1,17 +1,20 @@
 ---
 title: "Quickstart: make a game with your coding agent"
 sidebarTitle: "Quickstart: coding agent"
-description: "Connect Claude Code, Codex, Cursor or any agent to Summer with one command, then ask for a game. Your agent installs Summer Engine, builds the game, plays it and shows you."
+description: "Connect a coding agent to Summer Editor, check the open project and build a small game."
 icon: "terminal"
 ---
 
-In four steps your coding agent connects to Summer, installs the engine and builds a game you can play. Your agent drives Summer Engine on your computer: it builds scenes, writes code, plays the game and takes screenshots.
+import EditorCheck from "/snippets/mcp-editor-check.mdx";
+import EditorTroubleshooting from "/snippets/mcp-editor-troubleshooting.mdx";
+
+Start with an empty project in [Summer Editor](/essentials/installation). Open the same folder in your coding agent.
 
 **You need:**
 
 - A coding agent: [Claude Code](/mcp/claude-code), [Codex](/mcp/codex), [Cursor](/mcp/cursor) or [any of 31 agents](/mcp/setup#every-agent).
 - [Node.js](https://nodejs.org) 22 or newer. Check with `node --version`. On Windows, install it with `winget install -e --id OpenJS.NodeJS.LTS`.
-- A Windows 10 or newer PC, or a Mac with Apple silicon, for Summer Engine.
+- A local Summer Editor project with a `project.godot` file.
 
 <Steps>
   <Step title="Connect your agent">
@@ -37,21 +40,22 @@ In four steps your coding agent connects to Summer, installs the engine and buil
 
     </CodeGroup>
 
-    Setup adds the Summer MCP server (the connection that gives your agent Summer's tools) to your agent's config, installs the Summer skills where your agent reads them, and adds the [Summer Games MCP](/mcp/summer-games). It ends with a `summer doctor` report. A warning that Summer Engine is not installed is expected: your agent installs it in step 4.
+    Setup adds the Summer MCP server (the connection that gives your agent Summer's tools) to your agent's config, installs the Summer skills where your agent reads them, and adds the [Summer Games MCP](/mcp/summer-games). It also checks the configuration with `summer doctor`.
 
     <Tip>
     In Claude Code you can install the Summer plugin instead: type `/plugin install summer --marketplace summerengine/summer`, then `/summer:start`. It brings the same skills and servers and gets a first game playing. Use the plugin or `summer setup`, not both.
     </Tip>
   </Step>
   <Step title="Restart your agent and check">
-    Restart your agent so it loads the new MCP server. Then ask it:
+    Restart your agent so it loads the local server.
 
-    ```text
-    List the Summer tools you have.
-    ```
+    <EditorCheck />
 
-    **If everything worked:** your agent lists tools such as `summer_play`, `summer_screenshot` and `summer_search`. In Claude Code, `/mcp` shows `summer-engine` as connected.
+    <Accordion title="Can't connect?">
+      <EditorTroubleshooting />
+    </Accordion>
   </Step>
+
   <Step title="Sign in">
     Sign in once so your agent can make AI art, 3D models and sound for your game, and publish it later. Building and playing need no account, so you can also skip this step and sign in when your agent asks.
 
@@ -62,28 +66,23 @@ In four steps your coding agent connects to Summer, installs the engine and buil
     Your browser opens the Summer sign-in page. Sign in and choose **Allow**. Your agent uses this sign-in from now on.
   </Step>
   <Step title="Ask for a game">
-    Open your agent in an empty folder for the game, such as `my-game`. Then describe the game you want:
+    Once you confirm the project, try this request.
 
-    <Prompt description="**Make my first Summer game.** Your agent installs Summer Engine if needed, builds the game and plays it.">
-    Make a game in Summer: a third-person adventure in a desert ruin. I collect five glowing relics while stone guardians patrol. Start a new project, build it, play it, and show me a screenshot of the running game.
+    <Prompt description="**Make a small collection game.**">
+    In this project, make a game where I move a character with the arrow keys and collect five stars. Show the score and a win message. Use editor_help to find the available operations and editor_exec to run them. Tell me how to test the result in Summer Editor.
     </Prompt>
 
-    Your agent asks before it downloads Summer Engine (about 660 MB). It then creates the project, opens it in Summer Engine, and builds the game.
-
-    **If everything worked:** the Summer Engine window shows your game, and your agent shows you a screenshot of it running. Click **Play** in the engine to play it yourself.
+    Press **Play** in Summer Editor. Move over a star and check that it disappears and the score goes up by one. After five stars, check for the win message.
   </Step>
+
 </Steps>
 
 ## For agents following this page
 
-If a person asked you to set up Summer from this page, do the steps above for them from a shell:
-
-1. Check `node --version`. Below 22 or missing: on Windows, ask the person once, then run `winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements`. On macOS, point them to [nodejs.org](https://nodejs.org) and stop.
-2. Run `npx -y summer-engine@latest setup <your agent id> --yes`. In Windows PowerShell, use `npx.cmd`; never change the execution policy.
-3. If they want AI art or will publish, run `npx -y summer-engine@latest login` and let them sign in.
-4. Ask the person before you download Summer Engine. On yes, run `npx -y summer-engine@latest dev --yes` in an empty folder for the game. It installs the engine, creates a starter project and opens it.
-5. Tell the person to restart you once so the Summer MCP tools load. Until then, run any operation from the shell: `npx -y summer-engine@latest ops search "<what you want>"`.
-6. Play the running game and take a screenshot before you say a feature works. Use Summer's skills for multiplayer and publishing; ask the person before you spend credits or go live.
+1. Check `node --version` and run the setup command for your agent. Use `npx.cmd` in Windows PowerShell.
+2. After restarting, call `editor_help` and `editor_exec` with `{"op":"project.list"}` on the local server. Check the project folder with the user if the match is unclear.
+3. Use the operations and arguments that the open editor reports. If a call fails after an edit, inspect the project before repeating it.
+4. Ask before spending credits or publishing. Report what you tested and what the user still needs to check.
 
 ## Next steps
 

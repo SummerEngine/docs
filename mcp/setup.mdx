@@ -7,13 +7,16 @@ icon: "settings"
 "twitter:image": "https://docs.summerengine.com/images/og/mcp-setup.jpg"
 ---
 
+import EditorCheck from "/snippets/mcp-editor-check.mdx";
+import EditorTroubleshooting from "/snippets/mcp-editor-troubleshooting.mdx";
+
 {/* Do not reintroduce a hardcoded MCP tool count here. The tool list grows every release and a baked-in number has already gone stale twice. The agent table below is rendered from the toolkit's agent table (2026-09-11); regenerate it rather than hand-editing rows. */}
 
-One command connects your agent to Summer. It works for 31 agents, and on Windows and Mac. Using a chat app such as Claude or ChatGPT? Skip to [the hosted server](#hosted-server-for-chat-apps).
+Connect a coding agent to an open project in **Summer Editor** with the local MCP server. For cloud work in Claude or ChatGPT, use the [hosted server](#hosted-server-for-chat-apps).
 
 ## Set up your agent
 
-**You need:** [Node.js](https://nodejs.org) 22 or newer. The [Summer app](/essentials/installation) already brings its own copy and connects the agents it finds, so you can skip this page if you installed it.
+Install [Summer Editor](/essentials/installation) and [Node.js](https://nodejs.org) 22 or newer. Open your project in the editor. If your agent already has a local `summer-engine` server, [check the connection](#check-that-it-works) first.
 
 <CodeGroup>
 
@@ -50,15 +53,21 @@ In Claude Code you can install the Summer plugin instead: `/plugin install summe
 
 ## Check that it works
 
-Restart your agent so it loads the new server. Then ask it:
+Restart your agent so it loads the new server. Look for `summer-engine` under `/mcp` in Claude Code or Codex, or **Settings > MCP** in Cursor.
+
+<EditorCheck />
+
+You can paste this into your agent.
 
 ```text
-List the Summer tools you have.
+Use the local summer-engine MCP server. Call editor_help with {} and then
+editor_exec with {"op":"project.list"}. Tell me which project matches this
+folder and whether it is open. Stop before making any changes.
 ```
 
-**If everything worked:** your agent lists tools such as `summer_play`, `summer_screenshot` and `summer_search`. You can also look in your agent's MCP list: `/mcp` in Claude Code and Codex, **Settings > MCP** in Cursor. It shows `summer-engine` as connected.
+If you work on several games, start the agent in the game's folder. To pin the server to a project, add `"--project", "/absolute/path/to/game"` after `"mcp"` in the [server arguments](#manual-configuration). Use the folder containing `project.godot`. Restart the agent after changing the configuration. If that project is unavailable, open it in Summer Editor before continuing.
 
-Then try a real task: "Make a small 3D game in Summer, play it and show me a screenshot." Your agent installs Summer Engine if it is missing (it asks you first), creates the project and opens it.
+For edits, use the operation names and arguments returned by `editor_help`. If a request times out after an edit, inspect the project before trying again.
 
 ## Sign in
 
@@ -112,7 +121,7 @@ In Claude and Claude Desktop, open **Settings > Connectors > Add custom connecto
 |---|---|
 | `--scope project` | Writes project files that travel with the game, in place of your user config |
 | `--cli` | Installs the skills and no MCP server. Your agent runs `summer` commands in its shell |
-| `--profile engine` | Lists the engine tools only, for agents with a tool limit. VS Code Copilot gets it by default |
+| `--profile engine` | Includes the editor tools with a smaller tool list. VS Code Copilot gets it by default |
 | `--assets-only` | Sets up the asset tools and skills only, with no engine |
 | `--print` / `--dry-run` | Shows the config or the plan without writing anything |
 | `--force` | Refreshes the skills after you update Summer |
@@ -244,12 +253,14 @@ extensions:
 
 ## Troubleshooting
 
+<EditorTroubleshooting />
+
 <AccordionGroup>
   <Accordion title="My agent does not list any Summer tools">
     Restart the agent: most agents load a new MCP server only at start. Then run `npx -y summer-engine@latest doctor`, which shows whether your agent's config points at Summer.
   </Accordion>
   <Accordion title="A tool answers engine_not_running">
-    Summer Engine is not open. Ask your agent to open your project, or run `npx -y summer-engine@latest dev` in the game's folder. Cloud tools work without the engine.
+    Older engine tools can return this error even when Summer Editor is running. Check the [editor connection](#check-that-it-works). Only projects using the older Summer Engine depend on its local API.
   </Accordion>
   <Accordion title="Windows: running scripts is disabled on this system">
     Type `npx.cmd` in place of `npx` in PowerShell. Don't change the execution policy.

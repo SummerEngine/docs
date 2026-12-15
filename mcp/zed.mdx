@@ -6,6 +6,9 @@ icon: "zap"
 "twitter:image": "https://docs.summerengine.com/images/og/mcp-zed.jpg"
 ---
 
+import EditorCheck from "/snippets/mcp-editor-check.mdx";
+import EditorTroubleshooting from "/snippets/mcp-editor-troubleshooting.mdx";
+
 {/* Do not reintroduce a hardcoded MCP tool count here. The tool list grows every release and a baked-in number has already gone stale twice. */}
 
 ## Summer Engine in Zed
@@ -15,21 +18,21 @@ Zed is a fast, AI-powered code editor that supports MCP (Model Context Protocol)
 This guide covers the configuration. Setup takes about a minute.
 
 <Tip>
-**Fastest path.** `npx -y summer-engine@latest setup zed --yes` writes the config below into `~/.config/zed/settings.json`, installs the skill library to `~/.agents/skills`, and runs `summer doctor`. The steps that follow are the manual version of the same thing.
+**Fastest path.** `npx -y summer-engine@latest setup zed --yes` adds the server to your Zed user settings, installs the skill library to `~/.agents/skills`, and runs `summer doctor`.
 </Tip>
 
 ## Prerequisites
 
 - **Zed**: The high-performance editor with built-in AI
-- **Node.js 22+**: For running the MCP server
-- **Summer Engine**: Open with your project, for engine work only
-- **Sign in once**: `npx -y summer-engine@latest login`. One browser sign-in also connects the store, publishing and Grow tools
+- **Node.js 22+** to run the local MCP server
+- **Summer Editor** with your project open for local editor tools
+- For cloud tools, sign in once with `npx -y summer-engine@latest login`.
 
 ## Configuration
 
 Zed uses `context_servers` in its settings. You can add Summer Engine via:
 
-- **Settings file:** `~/.config/zed/settings.json` (or `$XDG_CONFIG_HOME/zed/settings.json` on Linux)
+- **User settings** — Use `%APPDATA%\zed\settings.json` on Windows or `~/.config/zed/settings.json` on macOS and Linux. If set, `$XDG_CONFIG_HOME` replaces `~/.config`.
 - **Project-level:** `.zed/settings.json` in your project root (create via **zed: open project settings**)
 - **UI:** Agent Panel → Settings → **Add Custom Server**
 
@@ -43,7 +46,7 @@ Add the `context_servers` entry. If it already exists, add `summer-engine` to th
 
 <CodeGroup>
 
-```json New context_servers
+```json macOS and Linux
 {
   "context_servers": {
     "summer-engine": {
@@ -55,13 +58,12 @@ Add the `context_servers` entry. If it already exists, add `summer-engine` to th
 }
 ```
 
-```json Adding to existing context_servers
+```json Windows
 {
   "context_servers": {
-    "other-server": { ... },
     "summer-engine": {
-      "command": "npx",
-      "args": ["-y", "summer-engine@latest", "mcp"],
+      "command": "cmd.exe",
+      "args": ["/c", "npx", "-y", "summer-engine@latest", "mcp"],
       "env": {}
     }
   }
@@ -72,16 +74,13 @@ Add the `context_servers` entry. If it already exists, add `summer-engine` to th
 
 ### Step 3: Restart Zed
 
-Close and reopen Zed so it loads the new config. The Summer Engine MCP server starts when Zed starts; it connects to the engine on the first tool call.
+Zed reloads settings when you save. If the server doesn't appear, close and reopen Zed.
 
 ### Step 4: Verify
 
-1. Open the **Agent Panel** (top-right menu or Command Palette)
-2. Go to **Settings** and check the context servers list
-3. A green dot next to **summer-engine** means it's active
-4. Try a prompt: "Use Summer Engine to add a MeshInstance3D with a BoxMesh to the scene"
+In the **Agent Panel**, open **Settings** and look for a green dot next to `summer-engine` in the context servers list.
 
-If the node appears in Summer Engine, the setup is working.
+<EditorCheck />
 
 ## Using Summer Engine with Zed
 
@@ -93,27 +92,23 @@ Once configured, the AI can use Summer Engine's tools when you ask for game-rela
 - "Run the game and capture a screenshot"
 - "Set the project's main scene to res://main.tscn"
 
-<Tip>
-**Engine tools need the engine.** Open your project in Summer Engine first, or run `npx summer-engine run` from the project directory. Asset, plan, store and publishing tools do not need it.
-</Tip>
-
 ## Troubleshooting
 
 ### "Summer Engine is not running" (`engine_not_running`)
 
-Start Summer Engine and open your project. The MCP server connects to the engine's local API on port 6550. The engine writes a token to `~/.summer/api-token` when it starts.
+<EditorTroubleshooting />
 
-Every Summer error names its code and one next step (`next`). `not_signed_in`: run `npx -y summer-engine@latest login`. `no_credits`: add credits at `https://www.summerengine.com/studio/credits`. All codes: [How Summer answers](/api-reference/mcp#errors).
+For `not_signed_in`, run `npx -y summer-engine@latest login`. For `no_credits`, [check your balance](https://www.summerengine.com/studio/credits). See [How Summer answers](/api-reference/mcp#errors).
 
 ### MCP server not appearing or red dot
 
-- **Config path:** Verify settings are in `~/.config/zed/settings.json` or `.zed/settings.json` in your project
+- **Config path** — Open your user settings with **zed: open settings** and check `context_servers`. For a manual project setup, check `.zed/settings.json`.
 - **JSON validity:** Ensure no trailing commas, proper quotes, and valid JSON structure
 - **Restart:** Fully quit and reopen Zed
 
 ### Tools return errors
 
-See [Value formats](/mcp/operations/engine#value-formats) for parameter formats. Common issues: wrong node path format (`./World/Player`), invalid property values (use engine string format like `"Vector3(0, 10, 0)"`), or the game running when scene edits are attempted (stop it first with `summer_stop`).
+Ask your agent to check the operation and its arguments with `editor_help`. If `editor_exec` returns `editor_outcome_unknown`, inspect the project before repeating an edit.
 
 ## Next Steps
 

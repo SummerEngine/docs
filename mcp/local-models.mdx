@@ -7,6 +7,9 @@ icon: "microchip"
 "twitter:image": "https://docs.summerengine.com/images/og/mcp-local-models.jpg"
 ---
 
+import EditorCheck from "/snippets/mcp-editor-check.mdx";
+import EditorTroubleshooting from "/snippets/mcp-editor-troubleshooting.mdx";
+
 ## Summer Engine with Local Models
 
 Summer Engine is the game engine built for AI, and you don't need an AI subscription to use it. Any local model that handles tool calling can drive the engine through MCP: add nodes, set properties, search and import assets, run the game, and debug. Engine control and asset search are free; cloud generation (3D models, images, audio) uses credits.
@@ -16,9 +19,9 @@ This page covers the three setups that actually work in 2026.
 ## Prerequisites
 
 - **A GPU with 12 GB+ of VRAM** (or Apple Silicon with 16 GB+ unified memory). 24 GB is the sweet spot.
-- **Node.js 22+**: For running the MCP server
-- **Summer Engine**: Open with your project, for engine work only
-- **Sign in once**: `npx -y summer-engine@latest login`. One browser sign-in also connects the store, publishing and Grow tools
+- **Node.js 22+** to run the local MCP server
+- **Summer Editor** with your project open for local editor tools
+- For cloud tools, sign in once with `npx -y summer-engine@latest login`.
 
 ## Option 1: LM Studio (easiest)
 
@@ -61,11 +64,17 @@ The same Ollama backend works with **Kilo Code** in VS Code (`npx -y summer-engi
 
 Goose is an open-source agent that treats MCP servers as extensions.
 
-1. Run `npx -y summer-engine@latest setup goose --yes` (it writes the extension into `~/.config/goose/config.yaml`), or run `goose configure` → **Add Extension** → **Command-line Extension**, command: `npx -y summer-engine@latest mcp`
+1. Run `npx -y summer-engine@latest setup goose --yes`. This adds the extension to `%APPDATA%\Block\goose\config\config.yaml` on Windows or `~/.config/goose/config.yaml` on macOS and Linux.
 2. Run `goose configure` → **Configure Providers** → **Ollama**, host `localhost:11434`
 3. Pick a model with native tool calling — Goose's toolshim mode for non-tool-calling models is slower and less reliable.
 
 In Goose Desktop, both live under **Settings → Extensions** and **Settings → Providers**.
+
+## Verify the connection
+
+Enable `summer-engine` in your MCP host. Check the tool results in the host to confirm that the model actually called both tools.
+
+<EditorCheck />
 
 ## Which Model to Run
 
@@ -80,7 +89,9 @@ Tool calling is the hard part for local models. Use Q4_K_M quantization or bette
 
 ## Troubleshooting
 
-- **The model never calls tools, or hallucinates them**: context window too small. MCP tool schemas plus the system prompt overflow a 4k–8k window instantly. Set 32k minimum, 64k recommended. To list fewer tools, set up with the engine profile: `npx -y summer-engine@latest setup <agent> --yes --profile engine`.
+<EditorTroubleshooting />
+
+- **The model skips tools or invents results** — Check that the model supports tool calling and has room for the tool descriptions. Try a 32k context window or larger. To list fewer tools, configure the `engine` profile, for example `npx -y summer-engine@latest setup lm-studio --yes --profile engine`.
 - **Tool calls come out malformed**: quantization too aggressive (use Q4_K_M+), or the model is too small (7B is the practical floor, 14B+ for multi-server setups).
 - **Cline users**: Cline's "compact prompt" option for local models disables MCP entirely. Keep the full system prompt on.
 - **Slow first response**: keep only a couple of MCP servers enabled so tool schemas leave room for actual work.
