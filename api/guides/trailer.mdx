@@ -22,11 +22,11 @@ A trailer sells one promise: this is what it feels like to play. The only proof 
 | 5. Transition shots x 2 | [MiniMax H3 Max](/api/models/video/minimax-h3-max) `video/minimax-h3-max` | Follows a precise camera and action brief at a low price per second; a transition is only one or two seconds in the cut. | \$0.80 |
 | 6. Title cards x 3 | [Ideogram 4.5](/api/models/image/ideogram-4-5) `image/ideogram-4.5` | The model for words in pictures: exact titles and short lines, spelled right, in a style you describe. | \$0.18 |
 | 7. Trailer music cue | [Music v2](/api/models/music/music-v2) `music/music-v2` | Holds a long arc with timed events, so the build, the drop and the final hit land where your edit needs them. | \$0.155 |
-| 8. Voiceover | [Expressive v4](/api/models/voice/expressive-v4) `voice/expressive-v4` | Deep, steady narration with stage words for pauses and a lower voice on the last line. | \$0.009 |
+| 8. Voiceover | [Expressive v4](/api/models/voice/expressive-v4) `voice/expressive-v4` | Deep, steady narration with stage words for pauses and a lower voice on the last line. | \$0.00904 |
 | 9. Trailer hits and risers x 4 | [Sound Effects v2](/api/models/sound/sfx-v2) `sound/sfx-v2` | Big cinematic hits, whooshes and risers to put on the cuts, dry so they sit with the music. | \$0.016 |
-| | | **Total** | **\$5.253** |
+| | | **Total** | **\$5.25304** |
 
-**\$5.253 for the whole chain**, at each model's list price:
+**\$5.25304 for the whole chain**, at each model's list price:
 
 - Key art: \$0.053 (\$0.053 per image)
 - Vertical key art: \$0.04 (\$0.04 per image)
@@ -35,7 +35,7 @@ A trailer sells one promise: this is what it feels like to play. The only proof 
 - Transition shots x 2: \$0.80 (\$0.08 per second, 2 jobs)
 - Title cards x 3: \$0.18 (\$0.06 per image, 3 jobs)
 - Trailer music cue: \$0.155 (\$0.0025 per second)
-- Voiceover: \$0.009 (\$0.08 per 1,000 characters)
+- Voiceover: \$0.00904 (\$0.08 per 1,000 characters)
 - Trailer hits and risers x 4: \$0.016 (\$0.002 per second, 4 jobs)
 
 A failed job costs nothing. Before you run anything, price each step exactly and for free: `summer api estimate <model> --input '<json>'`, or `POST /v1/estimate` with the same body as the job. Prices come from [`GET /v1/models`](/api/reference/get-models) and change only when the provider's price does.
@@ -385,7 +385,7 @@ summer_api_job({ jobId: "<jobId>", wait: true, out: "assets" })
 
 </CodeGroup>
 
-**Draft first.** Try the motion on [MiniMax H3 Max Turbo](/api/models/video/minimax-h3-max-turbo) (\$0.026 per second) or [Veo 3.1 Lite](/api/models/video/veo3-1-lite) (\$0.05 per second) with the same frame and prompt. When the action reads, make the final. **Other models:** [Seedance 2.5](/api/models/video/seedance-2-5) is strong on sweeping camera moves for a hero shot; [Kling 4.0](/api/models/video/kling-4) holds a character steadiest from the first frame to the last, and its notes do not list native sound, so lay the sound in the edit.
+**Draft first.** Try the motion on [MiniMax H3 Max Turbo](/api/models/video/minimax-h3-max-turbo) (\$0.04 per second) or [Veo 3.1 Lite](/api/models/video/veo3-1-lite) (\$0.05 per second) with the same frame and prompt. When the action reads, make the final. **Other models:** [Seedance 2.5](/api/models/video/seedance-2-5) is strong on sweeping camera moves for a hero shot; [Kling 4.0](/api/models/video/kling-4) holds a character steadiest from the first frame to the last, and its notes do not list native sound, so lay the sound in the edit.
 
 ## Step 4: transition shots
 

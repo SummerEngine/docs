@@ -343,7 +343,11 @@
     {
       "id": "transcribe",
       "title": "Transcribe",
-      "status": "planned",
+      "status": "preview",
+      "supported_platforms": [
+        "macos",
+        "windows"
+      ],
       "stream": false,
       "billing_unit": "second",
       "limit_keys": [
@@ -381,11 +385,7 @@
           },
           "mime_type": {
             "enum": [
-              "audio/wav",
-              "audio/ogg",
-              "audio/mpeg",
-              "audio/webm",
-              "audio/mp4"
+              "audio/wav"
             ]
           },
           "language": {

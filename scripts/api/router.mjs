@@ -216,6 +216,7 @@ export function routerPages(registry, policy, list = null) {
         "|---|---|",
         `| In your game | ${code(sdkCall(kind))} |`,
         `| Status | ${statusText(kind)} |`,
+        ...(kind.supported_platforms?.length ? [`| Platforms | ${kind.supported_platforms.map((p) => ({ macos: "macOS", windows: "Windows" })[p] ?? p).join(", ")} |`] : []),
         `| Metered | ${UNIT[kind.billing_unit] ?? kind.billing_unit}, from the creator's Summer credits |`,
         `| Counts toward | ${kind.limit_keys.filter((k) => k !== "environment_day").map((k) => limitTitle[k] ?? k).join(", ")} ([limits](/router/limits)). A multiplayer server's calls count toward the game's caps, not the player's. |`,
         "",

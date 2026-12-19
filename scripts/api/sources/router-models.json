@@ -104,7 +104,7 @@
       "capability": "transcribe",
       "display_name": "Scribe v2",
       "default": true,
-      "status": "coming_soon",
+      "status": "available",
       "prices": [
         {
           "unit": "audio_seconds",
@@ -118,7 +118,7 @@
       "capability": "transcribe",
       "display_name": "GPT-4o mini Transcribe",
       "default": false,
-      "status": "coming_soon",
+      "status": "available",
       "prices": [
         {
           "unit": "input_tokens",
@@ -156,5 +156,5 @@
     "game_calls_per_minute": 6000,
     "player_hour_tokens": 50000000
   },
-  "billing": "Usage is billed at the provider's cost from the game owner's paid Summer credits."
+  "billing": "Every creator gets $30 of free Summer Router credit; after it, usage is billed at the provider's cost from the game owner's paid Summer credits."
 }

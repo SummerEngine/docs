@@ -20,19 +20,19 @@ The hard part of an AI cutscene is not making a good shot. It is making three sh
 | 3. Start frames, later shots x 2 | [Nano Banana 2.1](/api/models/image/nano-banana-2-1) `image/nano-banana-2.1` | Keeps the same look across many images when it edits from one picture, at a low price per frame. | \$0.08 |
 | 4. Image-to-video shots x 3 | [Kling 4.0](/api/models/video/kling-4) `video/kling-4` | Holds a character steadiest from its start frame to the last frame; the sound comes next, made from the finished clip. | \$2.355 |
 | 5. Sound for each shot x 3 | [Kling Video to Audio](/api/models/video/kling-video-to-audio) `video/kling-video-to-audio` | Watches the finished shot and makes the sound of what happens in it, in sync with the picture: the wind, the lantern, her steps. | \$0.105 |
-| 6. Voice line | [Expressive v4](/api/models/voice/expressive-v4) `voice/expressive-v4` | Reads stage words in square brackets, so one line can drop to a whisper on the word that matters. | \$0.0103 |
+| 6. Voice line | [Expressive v4](/api/models/voice/expressive-v4) `voice/expressive-v4` | Reads stage words in square brackets, so one line can drop to a whisper on the word that matters. | \$0.01032 |
 | 7. Music cue | [Music v2](/api/models/music/music-v2) `music/music-v2` | Follows a timed arc and named instruments, so the cue fits the scene's length and swells on the last shot. | \$0.0425 |
 | 8. Sound accents x 2 | [Sound Effects v2](/api/models/sound/sfx-v2) `sound/sfx-v2` | Adds the one or two sounds the scene must have exactly on the cut, which the shot sound does not place for you. | \$0.006 |
-| | | **Total** | **\$2.721** |
+| | | **Total** | **\$2.72082** |
 
-**\$2.721 for the whole chain**, at each model's list price:
+**\$2.72082 for the whole chain**, at each model's list price:
 
 - Character reference picture: \$0.053 (\$0.053 per image)
 - Style frame (shot 1): \$0.069 (\$0.053 per image)
 - Start frames, later shots x 2: \$0.08 (\$0.04 per image, 2 jobs)
 - Image-to-video shots x 3: \$2.355 (\$0.157 per second, 3 jobs)
 - Sound for each shot x 3: \$0.105 (\$0.035 per clip, 3 jobs)
-- Voice line: \$0.0103 (\$0.08 per 1,000 characters)
+- Voice line: \$0.01032 (\$0.08 per 1,000 characters)
 - Music cue: \$0.0425 (\$0.0025 per second)
 - Sound accents x 2: \$0.006 (\$0.002 per second, 2 jobs)
 
@@ -377,7 +377,7 @@ Run it three times, once per start frame, and change the prompt to that shot's a
 - **Describe only the picture.** The next step makes the sound from the finished shot, so the prompt spends every word on the action, the light and the camera.
 - **A negative prompt for the usual faults.** `changing face, extra fingers, warped hands, text, subtitles`.
 
-A video job takes a few minutes. The CLI follows it and saves the MP4; over HTTP you read `GET /v1/jobs/{id}` until `state` is `done` ([jobs](/api/jobs)). Try a new shot first on a cheap model such as [MiniMax H3 Max Turbo](/api/models/video/minimax-h3-max-turbo) (\$0.026 per second) to check the motion, then make the final.
+A video job takes a few minutes. The CLI follows it and saves the MP4; over HTTP you read `GET /v1/jobs/{id}` until `state` is `done` ([jobs](/api/jobs)). Try a new shot first on a cheap model such as [MiniMax H3 Max Turbo](/api/models/video/minimax-h3-max-turbo) (\$0.04 per second) to check the motion, then make the final.
 
 **Other models for this step.** [Kling 3.0 Pro](/api/models/video/kling-3-pro) makes sound with the picture in one job (\$0.168 per second): ask for it in the prompt (`ambient sound only: soft wind, a lantern creaking`, then `no speech, no music`) and skip step 5. [Veo 3.1](/api/models/video/veo3-1) gives the most coherent shots, also with sound, for the one shot that must be perfect (\$0.40 per second). [HappyHorse 1.1](/api/models/video/happy-horse-1-1) makes the character speak with lip sync when you write the line into the video prompt: the voice then comes from the video model, not from your voice cast. To keep a character the same across many shots without a start frame, the reference models take up to several pictures of her: [Kling 4.0 References](/api/models/video/kling-4-ref) (\$0.157 per second).
 

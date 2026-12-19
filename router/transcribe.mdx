@@ -14,7 +14,8 @@ What the player said, as text.
 | | |
 |---|---|
 | In your game | `Summer.client.router.transcribe(clip: AudioStream, options: Dictionary = {})` |
-| Status | Coming soon |
+| Status | Available |
+| Platforms | macOS, Windows |
 | Metered | per second of audio, from the creator's Summer credits |
 | Counts toward | per player per day, per game per day, per game per month, per account per month ([limits](/router/limits)). A multiplayer server's calls count toward the game's caps, not the player's. |
 
@@ -33,7 +34,7 @@ The SDK builds the request from the call's arguments and options. Summer checks 
 | Field | Type | Limits |
 |---|---|---|
 | `audio` (required) | string | 4 to 1398104 characters |
-| `mime_type` (required) | `audio/wav`, `audio/ogg`, `audio/mpeg`, `audio/webm`, `audio/mp4` | One of these |
+| `mime_type` (required) | `audio/wav` | One of these |
 | `language` | string | Any |
 
 ## Errors

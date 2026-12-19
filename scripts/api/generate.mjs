@@ -136,12 +136,11 @@ const modelPath = (m) => `${MODELS_DIR}/${modelSlug(m.id)}`;
   }
 }
 
-/** USD for people: 3 decimals from $0.10, 4 below; the exact amount is on the model page and in the API. */
 function money(value) {
   const n = Number(value);
   if (!Number.isFinite(n) || n < 0) throw new Error(`not a price: ${value}`);
   if (n === 0) return "$0";
-  let s = n.toFixed(n >= 0.1 ? 3 : 4).replace(/0+$/, "").replace(/\.$/, "");
+  let s = n.toFixed(6).replace(/0+$/, "").replace(/\.$/, "");
   if (n >= 0.1 && /\.\d$/.test(s)) s += "0";
   if (!s.includes(".") && n >= 1) s += ".00";
   return `$${s}`;
@@ -607,11 +606,11 @@ function renderModelsPage() {
     "",
     banner("GET /v1/models"),
     "",
-    `**No markup on assets. Every model at the provider's list price.** ${models.length} curated models, each tested for games. A failed job costs nothing, and you pay from one credit balance. No plan needed.`,
+    `**No markup on assets. Every model at the provider's list price.** Use your credit balance for any of these ${models.length} models without a subscription.`,
     "",
-    "Browse every model with examples and prices: [summerengine.com/models](https://www.summerengine.com/models).",
+    "Browse [model examples](https://www.summerengine.com/models) or see [Summer Router prices](/router/models) for AI calls inside your game.",
     "",
-    `This table is generated from [\`GET /v1/models\`](/api/reference/get-models), the same list the API prices and charges from. Agents: read prices and ids from there, never from memory, and copy ids exactly as listed. Each model page shows the date its price was last checked.`,
+    "This table comes from [the live price list](https://www.summerengine.com/v1/models). Check [`GET /v1/models`](/api/reference/get-models) for current IDs, rates and options. For a specific job, request a quote before you run it.",
     "",
     "<CardGroup cols={2}>",
     `  <Card title="List every model" icon="list" href="/api/reference/get-models">`,
@@ -836,7 +835,7 @@ function renderLlms() {
     "- Credits: every call is paid from the person's paid Summer credits (plan credits and top-ups). Estimate first and tell the person the total before you spend.",
     `- OpenAPI 3.1: ${BASE_URL}/openapi.json`,
     "- MCP for chat apps and cloud work: `https://mcp.summerengine.com/mcp` (OAuth sign-in).",
-    `- Summer Router (early preview: AI inside a game published on Summer Games): character replies with tools, speech and images. Single-player games call \`Summer.client.router\`; multiplayer games call \`Summer.authority.router\` from the server (Summer Engine 0.8 and later). Transcription and realtime voice are coming soon. No key is in the build; the creator's paid Summer credits pay, within caps. Models and prices: \`GET https://api.summer.games/v1/router/models\` (public). Start: ${DOCS_URL}/router/quickstart.md`,
+    `- Summer Router (early preview: AI inside a game published on Summer Games): character replies with tools, speech, transcription and images. Single-player games call \`Summer.client.router\`; multiplayer games call \`Summer.authority.router\` from the server (Summer Engine 0.8 and later). Realtime voice is coming soon. No key is in the build; the creator's paid Summer credits pay, within caps. Models and prices: \`GET https://api.summer.games/v1/router/models\` (public). Start: ${DOCS_URL}/router/quickstart.md`,
     "- CLI, local MCP and skills for engine work: `npx -y summer-engine@latest setup <agent> --yes`. The `summer-api` skill covers assets; the `summer-router` skill covers AI characters in games.",
     "- Every page is also Markdown: add `.md` to its URL. Everything in one file: https://docs.summerengine.com/llms-full.txt",
     `- Quickstart: ${DOCS_URL}/api/quickstart.md. Models and pricing: ${DOCS_URL}/api/models.md. Errors: ${DOCS_URL}/api/errors.md`,

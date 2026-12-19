@@ -1,7 +1,7 @@
 ---
 title: "Summer Router capabilities"
 sidebarTitle: "Capabilities"
-description: "What a game can do with Summer Router at runtime: character reply, speech, image. Metered per call from the creator's Summer credits."
+description: "What a game can do with Summer Router at runtime: character reply, speech, transcribe, image. Metered per call from the creator's Summer credits."
 icon: "layers"
 generated: true
 generator: scripts/api
@@ -16,7 +16,7 @@ Each capability is one call from your game. Summer picks the model you set for t
 | [Character reply](/router/character-reply) | `Summer.client.router.reply(character: String, text: String, options: Dictionary = {})` | per token in and out | Available |
 | [Character voice session](/router/character-voice) | `Summer.client.router.talk(character: String, options: Dictionary = {"mode": "voice"})` | per second of audio | Coming soon |
 | [Speech](/router/speech) | `Summer.client.router.speak(text: String, options: Dictionary = {"character": ""})` | per character spoken | Available |
-| [Transcribe](/router/transcribe) | `Summer.client.router.transcribe(clip: AudioStream, options: Dictionary = {})` | per second of audio | Coming soon |
+| [Transcribe](/router/transcribe) | `Summer.client.router.transcribe(clip: AudioStream, options: Dictionary = {})` | per second of audio | Available |
 | [Image](/router/image) | `Summer.client.router.generate("image", {"prompt": prompt, "size": "1024x1024"})` | per image | Available |
 
 ## Models

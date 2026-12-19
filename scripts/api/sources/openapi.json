@@ -89,7 +89,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "description": "Only this kind: image, 3d, video, voice, dialogue, sound or music.",
+              "description": "Only this kind: image, 3d, video, voice, dialogue, sound, music or motion.",
               "type": "string",
               "enum": [
                 "image",
@@ -671,9 +671,14 @@
       "post": {
         "operationId": "models_estimate",
         "summary": "Estimate a Summer API job",
-        "description": "Price one exact job without running it: the USD amount, its breakdown and a quoteId that holds the price for 15 minutes. Public; no sign-in.",
+        "description": "Price one exact job without running it: the USD amount, its breakdown and a quoteId that holds the price for 15 minutes. Sign in when the input uses one of your saved assets.",
         "x-summer-op": "models.estimate",
-        "security": [],
+        "security": [
+          {
+            "bearer": []
+          },
+          {}
+        ],
         "requestBody": {
           "required": true,
           "content": {
