@@ -1,5 +1,5 @@
 {
-  "source": "PublicSummerEngine src/lib/models/model-api.ts modelSlugsByApiId (main 99d0b07c6)",
+  "source": "PublicSummerEngine src/lib/models/model-api.ts modelSlugsByApiId (main 99d0b07c6), GPT Image 2.6 slugs from config/models/model-pages.json (main bd6453ea)",
   "slugs": {
     "3d/hi3d-v3": "hi3d-v3-0",
     "3d/hunyuan-3d": "hunyuan-3d-3-1-pro",
@@ -22,6 +22,8 @@
     "image/flux-3-klein": "flux-3-klein",
     "image/gpt-image-2": "gpt-image-2",
     "image/gpt-image-2.5": "gpt-image-2-5",
+    "image/gpt-image-2.6-flare": "gpt-image-2-6-flare",
+    "image/gpt-image-2.6-sunburst": "gpt-image-2-6-sunburst",
     "image/grok-imagine": "grok-imagine",
     "image/grok-imagine-2": "grok-imagine-2",
     "image/ideogram-4.5": "ideogram-4-5",

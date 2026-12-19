@@ -1,6 +1,6 @@
 ---
 title: "Seedance 2.5"
-description: "Seedance 2.5 on the Summer API: $0.462 per second, MP4 saved to your Summer library. Model id video/seedance-2.5."
+description: "Seedance 2.5 on the Summer API: $0.46224 per second, MP4 saved to your Summer library. Model id video/seedance-2.5."
 generated: true
 generator: scripts/api
 ---
@@ -12,7 +12,7 @@ Cinematic long takes with sound, from text, a still image or a set of references
 | | |
 |---|---|
 | Model id | `video/seedance-2.5` |
-| Price | \$0.462 per second |
+| Price | \$0.46224 per second |
 | Does | [Text to video](/api/models#text-to-video), [Picture to video](/api/models#picture-to-video) |
 | Output | MP4 |
 | Made by | ByteDance |
@@ -48,16 +48,16 @@ Real outputs of `video/seedance-2.5`, each with the input that made it.
 
 ## Price
 
-**\$0.462 per second**, counted from `duration`. Exact list price: `0.46224 USD`.
+**\$0.46224 per second**, counted from `duration`. Exact list price: `0.46224 USD`.
 
-At the default `duration` of 5 seconds: \$2.311.
+At the default `duration` of 5 seconds: \$2.3112.
 
 This is the price of a typical request. The exact price depends on the request: ask `POST /v1/estimate` first.
 
 | When | Price |
 |---|---|
-| `imageUrl` is set | \$0.465 per second |
-| `resolution` is `"1080p"` | \$1.146 per second |
+| `imageUrl` is set | \$0.465153 per second |
+| `resolution` is `"1080p"` | \$1.145664 per second |
 
 No markup: this is the provider's list price, checked 2026-09-26. A failed job costs nothing. Get the exact price of one request, free and without a key, from [`POST /v1/estimate`](/api/jobs#know-the-price-first).
 
@@ -149,6 +149,7 @@ Send these fields in `input`. The full JSON Schema is `inputSchema` in [`GET /v1
 |---|---|---|
 | `prompt` | string | What happens in the clip. Needed without imageUrl. up to 4000 characters |
 | `imageUrl` | string | A public image URL to animate (image to video). up to 2048 characters |
+| `endImageUrl` | string | With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax. up to 2048 characters |
 | `referenceImageUrls` | array of string | Reference to video: public images of the characters, props or style to keep (with a reference model, e.g. kling-4-ref). Motion transfer: the character to move. 1 to 10 items |
 | `videoUrl` | string | An input clip (public URL, at most 20 s): restyle or reframe it, move a character with its motion, or add sound to it (e.g. kling-video-to-audio). Billed on the clip's length. up to 2048 characters |
 | `duration` | integer | Seconds; the model renders its nearest supported length. 1 to 20 Default `5`. |
@@ -163,7 +164,7 @@ Send these fields in `input`. The full JSON Schema is `inputSchema` in [`GET /v1
   <Card title="Kling 3.0 Standard" href="/api/models/video/kling-3" img="/images/api/tiles/video.svg">`video/kling-3`: \$0.14 per second (default)</Card>
   <Card title="Gemini Omni Flash" href="/api/models/video/gemini-omni-flash" img="/images/api/tiles/video.svg">`video/gemini-omni-flash`: \$0.125 per second</Card>
   <Card title="Kling 3.0 Pro" href="/api/models/video/kling-3-pro" img="https://media.summer.games/preview/v3/create/video/flagship/flagship-kling-card-v2.webp">`video/kling-3-pro`: \$0.168 per second</Card>
-  <Card title="Seedance 2.0 Fast" href="/api/models/video/seedance-2-fast-ref" img="/images/api/tiles/video.svg">`video/seedance-2-fast-ref`: \$0.242 per second</Card>
+  <Card title="Seedance 2.0 Fast" href="/api/models/video/seedance-2-fast-ref" img="/images/api/tiles/video.svg">`video/seedance-2-fast-ref`: \$0.24192 per second</Card>
 </CardGroup>
 </div>
 

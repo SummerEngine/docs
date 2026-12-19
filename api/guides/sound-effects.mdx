@@ -21,9 +21,9 @@ One sound effect is easy. A game needs forty, and they have to sound like they c
 | 4. Swings and whooshes x 4 | [Stable Audio 3 SFX](/api/models/sound/stable-audio-3-sfx) `sound/stable-audio-3-sfx` | Often the best on fast movement through air; priced per sound, so a short swing costs the same as a long one. | \$0.0824 |
 | 5. Pickups x 4 | [Sound Effects v2](/api/models/sound/sfx-v2) `sound/sfx-v2` | Clean, bright one-shots that read through the mix, for coins, potions and keys. | \$0.008 |
 | 6. Ambience loop | [Sound Effects v2](/api/models/sound/sfx-v2) `sound/sfx-v2` | The only sound model that makes seamless loops; generate at the longest length so the repeat is hard to hear. | \$0.06 |
-| | | **Total** | **\$0.184** |
+| | | **Total** | **\$0.1844** |
 
-**\$0.184 for the whole chain**, at each model's list price:
+**\$0.1844 for the whole chain**, at each model's list price:
 
 - UI sounds x 6: \$0.006 (\$0.002 per second, 6 jobs)
 - Footsteps x 12: \$0.012 (\$0.002 per second, 12 jobs)
@@ -560,7 +560,7 @@ Through MCP, your agent sends the same lines with `summer_api_batch({ jobs: [...
 
 **Can I loop sounds from any sound model?** Seamless loops come from [Sound Effects v2](/api/models/sound/sfx-v2) with `loop: true`. The other sound models make one-shots; for a short hum or engine loop, use [Sound Effects v2](/api/models/sound/sfx-v2) too.
 
-**Which model is best?** It changes from one sound to the next. [Sound Effects v2](/api/models/sound/sfx-v2) and [Sonilo SFX 1.1](/api/models/sound/sonilo-sfx-1-1) are strong on most sounds, [Stable Audio 3 SFX](/api/models/sound/stable-audio-3-sfx) on fast movement, and [Mirelo SFX 2.0](/api/models/sound/mirelo-sfx-2-0) (\$0.01 per second) is worth a test on hero sounds such as a boss roar. For a sound the player hears every second, run the same prompt on two models and pick by ear.
+**Which model is best?** It changes from one sound to the next. [Sound Effects v2](/api/models/sound/sfx-v2) and [Sonilo SFX 1.1](/api/models/sound/sonilo-sfx-1-1) are strong on most sounds, [Stable Audio 3 SFX](/api/models/sound/stable-audio-3-sfx) on fast movement, and [Mirelo SFX 2.0](/api/models/sound/mirelo-sfx-2-0) (\$0.015 per second) is worth a test on hero sounds such as a boss roar. For a sound the player hears every second, run the same prompt on two models and pick by ear.
 
 **Can it make grunts and screams?** Yes, as sounds: `male grunt of pain, mid-thirties, sharp, short`. For words, use a voice model: see [voice lines for game characters](/api/guides/voice-lines).
 

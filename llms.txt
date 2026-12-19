@@ -17,7 +17,7 @@
 - Credits: every call is paid from the person's paid Summer credits (plan credits and top-ups). Estimate first and tell the person the total before you spend.
 - OpenAPI 3.1: https://www.summerengine.com/v1/openapi.json
 - MCP for chat apps and cloud work: `https://mcp.summerengine.com/mcp` (OAuth sign-in).
-- Summer Router (early preview: AI inside a game published on Summer Games): character replies with tools, speech and images. Single-player games call `Summer.client.router`; multiplayer games call `Summer.authority.router` from the server (Summer Engine 0.8 and later). Transcription and realtime voice are coming soon. No key is in the build; the creator's paid Summer credits pay, within caps. Models and prices: `GET https://api.summer.games/v1/router/models` (public). Start: https://docs.summerengine.com/router/quickstart.md
+- Summer Router (early preview: AI inside a game published on Summer Games): character replies with tools, speech, transcription and images. Single-player games call `Summer.client.router`; multiplayer games call `Summer.authority.router` from the server (Summer Engine 0.8 and later). Realtime voice is coming soon. No key is in the build; the creator's paid Summer credits pay, within caps. Models and prices: `GET https://api.summer.games/v1/router/models` (public). Start: https://docs.summerengine.com/router/quickstart.md
 - CLI, local MCP and skills for engine work: `npx -y summer-engine@latest setup <agent> --yes`. The `summer-api` skill covers assets; the `summer-router` skill covers AI characters in games.
 - Every page is also Markdown: add `.md` to its URL. Everything in one file: https://docs.summerengine.com/llms-full.txt
 - Quickstart: https://docs.summerengine.com/api/quickstart.md. Models and pricing: https://docs.summerengine.com/api/models.md. Errors: https://docs.summerengine.com/api/errors.md
@@ -256,20 +256,20 @@
 
 ### Models and pricing
 
-- [Summer API models and pricing](https://docs.summerengine.com/api/models.md): Every model on the Summer API with its price: 16 3D models, 14 image models, 40 video models, 19 voice models, 1 dialogue model, 4 sound effect models, 6 music models, 3 motion models. No markup on assets. Every model at the provider's list price. Generated from GET /v1/models.
+- [Summer API models and pricing](https://docs.summerengine.com/api/models.md): Every model on the Summer API with its price: 16 3D models, 16 image models, 40 video models, 19 voice models, 1 dialogue model, 4 sound effect models, 6 music models, 3 motion models. No markup on assets. Every model at the provider's list price. Generated from GET /v1/models.
 
 #### 3D models
 
-- [Hunyuan 3D Pro](https://docs.summerengine.com/api/models/3d/hunyuan-3d.md): Hunyuan 3D Pro on the Summer API: $0.525 per model, about 5 min, GLB saved to your Summer library. Model id 3d/hunyuan-3d.
-- [TRELLIS Multi-image](https://docs.summerengine.com/api/models/3d/trellis-multi.md): TRELLIS Multi-image on the Summer API: $0.062 per model, about 53 s, GLB saved to your Summer library. Model id 3d/trellis-multi.
+- [Hunyuan 3D 3.1 Pro](https://docs.summerengine.com/api/models/3d/hunyuan-3d.md): Hunyuan 3D 3.1 Pro on the Summer API: $0.525 per model, about 5 min, GLB saved to your Summer library. Model id 3d/hunyuan-3d.
+- [TRELLIS Multi-image](https://docs.summerengine.com/api/models/3d/trellis-multi.md): TRELLIS Multi-image on the Summer API: $0.02 per model, about 53 s, GLB saved to your Summer library. Model id 3d/trellis-multi.
 - [Rodin 2.5 Fast](https://docs.summerengine.com/api/models/3d/rodin-2-5-fast.md): Rodin 2.5 Fast on the Summer API: $0.10 per model, about 2 min, GLB saved to your Summer library. Model id 3d/rodin-2.5-fast.
 - [Tripo H3.1](https://docs.summerengine.com/api/models/3d/tripo-h3-1.md): Tripo H3.1 on the Summer API: $0.20 per model, about 5 min, GLB saved to your Summer library. Model id 3d/tripo-h3.1.
-- [Hunyuan 3D Rapid](https://docs.summerengine.com/api/models/3d/hunyuan-3d-rapid.md): Hunyuan 3D Rapid on the Summer API: $0.225 per model, about 3 min, GLB saved to your Summer library. Model id 3d/hunyuan-3d-rapid.
+- [Hunyuan 3D 3.1 Rapid](https://docs.summerengine.com/api/models/3d/hunyuan-3d-rapid.md): Hunyuan 3D 3.1 Rapid on the Summer API: $0.225 per model, about 3 min, GLB saved to your Summer library. Model id 3d/hunyuan-3d-rapid.
 - [Pixal3D](https://docs.summerengine.com/api/models/3d/pixal3d.md): Pixal3D on the Summer API: $0.342 per model, about 8 min, GLB saved to your Summer library. Model id 3d/pixal3d.
 - [Trellis 2](https://docs.summerengine.com/api/models/3d/trellis-2.md): Trellis 2 on the Summer API: $0.342 per model, about 5 min, GLB saved to your Summer library. Model id 3d/trellis-2.
 - [Rodin 2.5 High](https://docs.summerengine.com/api/models/3d/rodin-2-5.md): Rodin 2.5 High on the Summer API: $0.40 per model, about 5 min, GLB saved to your Summer library. Model id 3d/rodin-2.5.
-- [Hunyuan3D v2 Multi-view Turbo](https://docs.summerengine.com/api/models/3d/hunyuan3d-v2-multiview-turbo.md): Hunyuan3D v2 Multi-view Turbo on the Summer API: $0.462 per model, about 2 min, GLB saved to your Summer library. Model id 3d/hunyuan3d-v2-multiview-turbo.
-- [Hunyuan3D v2 Multi-view](https://docs.summerengine.com/api/models/3d/hunyuan3d-v2-multiview.md): Hunyuan3D v2 Multi-view on the Summer API: $0.522 per model, about 2 min, GLB saved to your Summer library. Model id 3d/hunyuan3d-v2-multiview.
+- [Hunyuan3D v2 Multi-view Turbo](https://docs.summerengine.com/api/models/3d/hunyuan3d-v2-multiview-turbo.md): Hunyuan3D v2 Multi-view Turbo on the Summer API: $0.42 per model, about 2 min, GLB saved to your Summer library. Model id 3d/hunyuan3d-v2-multiview-turbo.
+- [Hunyuan3D v2 Multi-view](https://docs.summerengine.com/api/models/3d/hunyuan3d-v2-multiview.md): Hunyuan3D v2 Multi-view on the Summer API: $0.48 per model, about 2 min, GLB saved to your Summer library. Model id 3d/hunyuan3d-v2-multiview.
 - [Hunyuan3D v3](https://docs.summerengine.com/api/models/3d/hunyuan3d-v3.md): Hunyuan3D v3 on the Summer API: $0.525 per model, about 3 min, GLB saved to your Summer library. Model id 3d/hunyuan3d-v3.
 - [Tripo P1](https://docs.summerengine.com/api/models/3d/tripo-p1.md): Tripo P1 on the Summer API: $0.542 per model, about 2 min, GLB saved to your Summer library. Model id 3d/tripo-p1.
 - [Meshy 6](https://docs.summerengine.com/api/models/3d/meshy-6.md): Meshy 6 on the Summer API: $0.80 per model, about 8 min, GLB saved to your Summer library. Model id 3d/meshy-6.
@@ -288,6 +288,8 @@
 - [Nano Banana 2.1](https://docs.summerengine.com/api/models/image/nano-banana-2-1.md): Nano Banana 2.1 on the Summer API: $0.04 per image, about 22 s, PNG, JPG, WEBP saved to your Summer library. Model id image/nano-banana-2.1.
 - [FLUX 3](https://docs.summerengine.com/api/models/image/flux-3.md): FLUX 3 on the Summer API: $0.048 per image, about 21 s, PNG, JPG, WEBP saved to your Summer library. Model id image/flux-3.
 - [GPT Image 2.5](https://docs.summerengine.com/api/models/image/gpt-image-2-5.md): GPT Image 2.5 on the Summer API: $0.053 per image, PNG, JPG, WEBP saved to your Summer library. Model id image/gpt-image-2.5.
+- [GPT Image 2.6 Flare](https://docs.summerengine.com/api/models/image/gpt-image-2-6-flare.md): GPT Image 2.6 Flare on the Summer API: $0.053 per image, PNG, JPG, WEBP saved to your Summer library. Model id image/gpt-image-2.6-flare.
+- [GPT Image 2.6 Sunburst](https://docs.summerengine.com/api/models/image/gpt-image-2-6-sunburst.md): GPT Image 2.6 Sunburst on the Summer API: $0.053 per image, PNG, JPG, WEBP saved to your Summer library. Model id image/gpt-image-2.6-sunburst.
 - [Ideogram 3 Transparent](https://docs.summerengine.com/api/models/image/ideogram-transparent.md): Ideogram 3 Transparent on the Summer API: $0.06 per image, about 22 s, PNG, JPG, WEBP saved to your Summer library. Model id image/ideogram-transparent.
 - [Ideogram 4.5](https://docs.summerengine.com/api/models/image/ideogram-4-5.md): Ideogram 4.5 on the Summer API: $0.06 per image, about 11 s, PNG, JPG, WEBP saved to your Summer library. Model id image/ideogram-4.5.
 - [Seedream 5.0 Pro](https://docs.summerengine.com/api/models/image/seedream-5-pro.md): Seedream 5.0 Pro on the Summer API: $0.135 per image, PNG, JPG, WEBP saved to your Summer library. Model id image/seedream-5-pro.
@@ -299,13 +301,13 @@
 - [Kling 3.0 Standard](https://docs.summerengine.com/api/models/video/kling-3.md): Kling 3.0 Standard on the Summer API: $0.14 per second, MP4 saved to your Summer library. Model id video/kling-3.
 - [Gemini Omni Flash](https://docs.summerengine.com/api/models/video/gemini-omni-flash.md): Gemini Omni Flash on the Summer API: $0.125 per second, MP4 saved to your Summer library. Model id video/gemini-omni-flash.
 - [Kling 3.0 Pro](https://docs.summerengine.com/api/models/video/kling-3-pro.md): Kling 3.0 Pro on the Summer API: $0.168 per second, MP4 saved to your Summer library. Model id video/kling-3-pro.
-- [Seedance 2.0 Fast](https://docs.summerengine.com/api/models/video/seedance-2-fast-ref.md): Seedance 2.0 Fast on the Summer API: $0.242 per second, MP4 saved to your Summer library. Model id video/seedance-2-fast-ref.
-- [HeyGen Video](https://docs.summerengine.com/api/models/video/heygen-video.md): HeyGen Video on the Summer API: $0.01 per second, about 14 s, MP4 saved to your Summer library. Model id video/heygen-video.
-- [HeyGen Video References](https://docs.summerengine.com/api/models/video/heygen-video-ref.md): HeyGen Video References on the Summer API: $0.01 per second, about 48 s, MP4 saved to your Summer library. Model id video/heygen-video-ref.
+- [Seedance 2.0 Fast](https://docs.summerengine.com/api/models/video/seedance-2-fast-ref.md): Seedance 2.0 Fast on the Summer API: $0.24192 per second, MP4 saved to your Summer library. Model id video/seedance-2-fast-ref.
 - [ThinkSound](https://docs.summerengine.com/api/models/video/thinksound.md): ThinkSound on the Summer API: $0.01 per second, about 8 min, MP4 saved to your Summer library. Model id video/thinksound.
-- [MiniMax H3 Max Turbo](https://docs.summerengine.com/api/models/video/minimax-h3-max-turbo.md): MiniMax H3 Max Turbo on the Summer API: $0.026 per second, about 2 s, MP4 saved to your Summer library. Model id video/minimax-h3-max-turbo.
+- [HeyGen Video](https://docs.summerengine.com/api/models/video/heygen-video.md): HeyGen Video on the Summer API: $0.02 per second, about 14 s, MP4 saved to your Summer library. Model id video/heygen-video.
+- [HeyGen Video References](https://docs.summerengine.com/api/models/video/heygen-video-ref.md): HeyGen Video References on the Summer API: $0.02 per second, about 48 s, MP4 saved to your Summer library. Model id video/heygen-video-ref.
 - [Grok Imagine Video 1.5 Lite](https://docs.summerengine.com/api/models/video/grok-video-1-5-lite.md): Grok Imagine Video 1.5 Lite on the Summer API: $0.03 per second, about 28 s, MP4 saved to your Summer library. Model id video/grok-video-1.5-lite.
 - [Kling Video to Audio](https://docs.summerengine.com/api/models/video/kling-video-to-audio.md): Kling Video to Audio on the Summer API: $0.035 per clip, about 39 s, MP4 saved to your Summer library. Model id video/kling-video-to-audio.
+- [MiniMax H3 Max Turbo](https://docs.summerengine.com/api/models/video/minimax-h3-max-turbo.md): MiniMax H3 Max Turbo on the Summer API: $0.04 per second, about 2 s, MP4 saved to your Summer library. Model id video/minimax-h3-max-turbo.
 - [Veo 3.1 Lite](https://docs.summerengine.com/api/models/video/veo3-1-lite.md): Veo 3.1 Lite on the Summer API: $0.05 per second, MP4 saved to your Summer library. Model id video/veo3.1-lite.
 - [PixVerse V6](https://docs.summerengine.com/api/models/video/pixverse-v6.md): PixVerse V6 on the Summer API: $0.06 per second, MP4 saved to your Summer library. Model id video/pixverse-v6.
 - [Vidu Q4](https://docs.summerengine.com/api/models/video/vidu-q4.md): Vidu Q4 on the Summer API: $0.0665 per second, about 2 min, MP4 saved to your Summer library. Model id video/vidu-q4.
@@ -331,21 +333,21 @@
 - [Kling 4.0 References](https://docs.summerengine.com/api/models/video/kling-4-ref.md): Kling 4.0 References on the Summer API: $0.157 per second, about 62 s, MP4 saved to your Summer library. Model id video/kling-4-ref.
 - [Kling 3.0 Motion Control Pro](https://docs.summerengine.com/api/models/video/kling-3-pro-motion-control.md): Kling 3.0 Motion Control Pro on the Summer API: $0.168 per second, MP4 saved to your Summer library. Model id video/kling-3-pro-motion-control.
 - [Luma Ray 3.2](https://docs.summerengine.com/api/models/video/luma-ray-3-2.md): Luma Ray 3.2 on the Summer API: $0.20 per second, MP4 saved to your Summer library. Model id video/luma-ray-3.2.
-- [Seedance 2.0 Fast](https://docs.summerengine.com/api/models/video/seedance-2-fast.md): Seedance 2.0 Fast on the Summer API: $0.242 per second, MP4 saved to your Summer library. Model id video/seedance-2-fast.
+- [Seedance 2.0 Fast](https://docs.summerengine.com/api/models/video/seedance-2-fast.md): Seedance 2.0 Fast on the Summer API: $0.24192 per second, MP4 saved to your Summer library. Model id video/seedance-2-fast.
 - [Veo 3.1](https://docs.summerengine.com/api/models/video/veo3-1.md): Veo 3.1 on the Summer API: $0.40 per second, MP4 saved to your Summer library. Model id video/veo3.1.
-- [Seedance 2.5](https://docs.summerengine.com/api/models/video/seedance-2-5.md): Seedance 2.5 on the Summer API: $0.462 per second, MP4 saved to your Summer library. Model id video/seedance-2.5.
-- [Seedance 2.5 References](https://docs.summerengine.com/api/models/video/seedance-2-5-ref.md): Seedance 2.5 References on the Summer API: $0.462 per second, MP4 saved to your Summer library. Model id video/seedance-2.5-ref.
+- [Seedance 2.5](https://docs.summerengine.com/api/models/video/seedance-2-5.md): Seedance 2.5 on the Summer API: $0.46224 per second, MP4 saved to your Summer library. Model id video/seedance-2.5.
+- [Seedance 2.5 References](https://docs.summerengine.com/api/models/video/seedance-2-5-ref.md): Seedance 2.5 References on the Summer API: $0.46224 per second, MP4 saved to your Summer library. Model id video/seedance-2.5-ref.
 - [Veo 3.1 Reference](https://docs.summerengine.com/api/models/video/veo3-1-ref.md): Veo 3.1 Reference on the Summer API: $3.20 per clip, MP4 saved to your Summer library. Model id video/veo3.1-ref.
 
 #### Voice
 
 - [Expressive v3](https://docs.summerengine.com/api/models/voice/expressive-v3.md): Expressive v3 on the Summer API: $0.08 per 1,000 characters, about 5 s, MP3 saved to your Summer library. Model id voice/expressive-v3.
 - [Multilingual v2](https://docs.summerengine.com/api/models/voice/multilingual-v2.md): Multilingual v2 on the Summer API: $0.08 per 1,000 characters, about 5 s, MP3 saved to your Summer library. Model id voice/multilingual-v2.
-- [HeyGen Voice Turbo](https://docs.summerengine.com/api/models/voice/heygen-voice-turbo.md): HeyGen Voice Turbo on the Summer API: $0.002 per 1,000 characters, about 11 s, MP3 saved to your Summer library. Model id voice/heygen-voice-turbo.
+- [HeyGen Voice Turbo](https://docs.summerengine.com/api/models/voice/heygen-voice-turbo.md): HeyGen Voice Turbo on the Summer API: $0.004 per 1,000 characters, about 11 s, MP3 saved to your Summer library. Model id voice/heygen-voice-turbo.
 - [Inworld TTS-1.5 Max](https://docs.summerengine.com/api/models/voice/inworld-tts-1-5-max.md): Inworld TTS-1.5 Max on the Summer API: $0.01 per 1,000 characters, about 4 s, MP3 saved to your Summer library. Model id voice/inworld-tts-1.5-max.
-- [HeyGen Voice](https://docs.summerengine.com/api/models/voice/heygen-voice.md): HeyGen Voice on the Summer API: $0.015 per 1,000 characters, about 11 s, MP3 saved to your Summer library. Model id voice/heygen-voice.
 - [xAI TTS](https://docs.summerengine.com/api/models/voice/xai-tts-v1.md): xAI TTS on the Summer API: $0.015 per 1,000 characters, about 4 s, MP3 saved to your Summer library. Model id voice/xai-tts-v1.
 - [Gemini 3.8 Flash Lite TTS](https://docs.summerengine.com/api/models/voice/gemini-3-8-flash-lite-tts.md): Gemini 3.8 Flash Lite TTS on the Summer API: $0.03 per 1,000 characters, about 4 s, MP3 saved to your Summer library. Model id voice/gemini-3.8-flash-lite-tts.
+- [HeyGen Voice](https://docs.summerengine.com/api/models/voice/heygen-voice.md): HeyGen Voice on the Summer API: $0.03 per 1,000 characters, about 11 s, MP3 saved to your Summer library. Model id voice/heygen-voice.
 - [Expressive v4 Turbo](https://docs.summerengine.com/api/models/voice/expressive-v4-turbo.md): Expressive v4 Turbo on the Summer API: $0.04 per 1,000 characters, about 2 s, MP3 saved to your Summer library. Model id voice/expressive-v4-turbo.
 - [Flash v2.5](https://docs.summerengine.com/api/models/voice/flash-v2-5.md): Flash v2.5 on the Summer API: $0.04 per 1,000 characters, about 3 s, MP3 saved to your Summer library. Model id voice/flash-v2.5.
 - [Gemini 3.8 Flash TTS](https://docs.summerengine.com/api/models/voice/gemini-3-8-flash-tts.md): Gemini 3.8 Flash TTS on the Summer API: $0.045 per 1,000 characters, about 7 s, MP3 saved to your Summer library. Model id voice/gemini-3.8-flash-tts.
@@ -357,7 +359,7 @@
 - [Qwen3 TTS 1.7B](https://docs.summerengine.com/api/models/voice/qwen-3-tts-1-7b.md): Qwen3 TTS 1.7B on the Summer API: $0.09 per 1,000 characters, about 86 s, MP3 saved to your Summer library. Model id voice/qwen-3-tts-1.7b.
 - [Qwen3 TTS Voice Design](https://docs.summerengine.com/api/models/voice/qwen-3-tts-voice-design.md): Qwen3 TTS Voice Design on the Summer API: $0.09 per 1,000 characters, about 61 s, MP3 saved to your Summer library. Model id voice/qwen-3-tts-voice-design.
 - [MiniMax Speech 2.8 HD](https://docs.summerengine.com/api/models/voice/minimax-speech-2-8-hd.md): MiniMax Speech 2.8 HD on the Summer API: $0.10 per 1,000 characters, about 5 s, MP3 saved to your Summer library. Model id voice/minimax-speech-2.8-hd.
-- [Seed Audio 1.0](https://docs.summerengine.com/api/models/voice/seed-audio-1-0.md): Seed Audio 1.0 on the Summer API: $0.223 per 1,000 characters, about 36 s, MP3 saved to your Summer library. Model id voice/seed-audio-1.0.
+- [Seed Audio 1.0](https://docs.summerengine.com/api/models/voice/seed-audio-1-0.md): Seed Audio 1.0 on the Summer API: $0.223214 per 1,000 characters, about 36 s, MP3 saved to your Summer library. Model id voice/seed-audio-1.0.
 
 #### Dialogue
 
@@ -367,7 +369,7 @@
 
 - [Sound Effects v2](https://docs.summerengine.com/api/models/sound/sfx-v2.md): Sound Effects v2 on the Summer API: $0.002 per second, about 3 s, WAV saved to your Summer library. Model id sound/sfx-v2.
 - [Sonilo SFX 1.1](https://docs.summerengine.com/api/models/sound/sonilo-sfx-1-1.md): Sonilo SFX 1.1 on the Summer API: $0.0018 per second, about 12 s, WAV saved to your Summer library. Model id sound/sonilo-sfx-1.1.
-- [Mirelo SFX 2.0](https://docs.summerengine.com/api/models/sound/mirelo-sfx-2-0.md): Mirelo SFX 2.0 on the Summer API: $0.01 per second, about 5 s, WAV saved to your Summer library. Model id sound/mirelo-sfx-2.0.
+- [Mirelo SFX 2.0](https://docs.summerengine.com/api/models/sound/mirelo-sfx-2-0.md): Mirelo SFX 2.0 on the Summer API: $0.015 per second, about 5 s, WAV saved to your Summer library. Model id sound/mirelo-sfx-2.0.
 - [Stable Audio 3 SFX](https://docs.summerengine.com/api/models/sound/stable-audio-3-sfx.md): Stable Audio 3 SFX on the Summer API: $0.0206 per sound, about 3 s, WAV saved to your Summer library. Model id sound/stable-audio-3-sfx.
 
 #### Music
@@ -423,8 +425,8 @@
 
 ### Capabilities
 
-- [Summer Router capabilities](https://docs.summerengine.com/router/capabilities.md): What a game can do with Summer Router at runtime: character reply, speech, image. Metered per call from the creator's Summer credits.
-- [Summer Router models and prices](https://docs.summerengine.com/router/models.md): Every model a game can use through Summer Router, with its price per unit. Usage is billed at the provider's cost from the game owner's paid Summer credits.
+- [Summer Router capabilities](https://docs.summerengine.com/router/capabilities.md): What a game can do with Summer Router at runtime: character reply, speech, transcribe, image. Metered per call from the creator's Summer credits.
+- [Summer Router models and prices](https://docs.summerengine.com/router/models.md): Every model a game can use through Summer Router, with its price per unit. Every creator gets $30 of free Summer Router credit; after it, usage is billed at the provider's cost from the game owner's paid Summer credits.
 - [Summer Router: character reply](https://docs.summerengine.com/router/character-reply.md): A character answers the player in text, remembers the conversation and calls your game's tools. Call it from your game with Summer.client.router.reply(character: String, text: String, options: Dictionary = {}).
 - [Summer Router: character voice session](https://docs.summerengine.com/router/character-voice.md): A live voice conversation with a character, with interruptions and tool calls. Call it from your game with Summer.client.router.talk(character: String, options: Dictionary = {"mode": "voice"}).
 - [Summer Router: speech](https://docs.summerengine.com/router/speech.md): A line spoken in a character's voice. Call it from your game with Summer.client.router.speak(text: String, options: Dictionary = {"character": ""}).

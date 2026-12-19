@@ -1,6 +1,6 @@
 ---
-title: "Hunyuan 3D Pro"
-description: "Hunyuan 3D Pro on the Summer API: $0.525 per model, about 5 min, GLB saved to your Summer library. Model id 3d/hunyuan-3d."
+title: "Hunyuan 3D 3.1 Pro"
+description: "Hunyuan 3D 3.1 Pro on the Summer API: $0.525 per model, about 5 min, GLB saved to your Summer library. Model id 3d/hunyuan-3d."
 generated: true
 generator: scripts/api
 ---
@@ -28,16 +28,16 @@ Real outputs of `3d/hunyuan-3d`, each with the input that made it. Drag a model 
 <div className="summer-samples">
 <Columns cols={2}>
   <Frame caption="From a picture: Moss, a small forest creature with leaf ears, a mossy round body and big dark eyes">
-    <a href="https://media.summer.games/preview/v3/glb/mp-hunyuan-3d-3-1-pro-moss.glb"><img src="https://media.summer.games/preview/v3/model-pages/hunyuan-3d-3-1-pro/moss-turntable.jpg" alt="Hunyuan 3D Pro: Moss, a small forest creature with leaf ears, a mossy round body and big dark eyes" /></a>
+    <a href="https://media.summer.games/preview/v3/glb/mp-hunyuan-3d-3-1-pro-moss.glb"><img src="https://media.summer.games/preview/v3/model-pages/hunyuan-3d-3-1-pro/moss-turntable.jpg" alt="Hunyuan 3D 3.1 Pro: Moss, a small forest creature with leaf ears, a mossy round body and big dark eyes" /></a>
   </Frame>
   <Frame caption="Prompt: Original playful fire lizard creature for a colorful monster-collecting game, not based on any existing franchise. Small bipedal orange-red reptile with a cream belly, wide…">
-    <a href="https://www.summerengine.com/api/media/assets/5adff7c5-1fc3-439c-ab4a-ae4797d231ff/original"><img src="https://media.summer.games/preview/v3/create/3d/store/emberling.jpg" alt="Hunyuan 3D Pro: Original playful fire lizard creature for a colorful monster-collecting game, not based on any existing franchise.…" /></a>
+    <a href="https://www.summerengine.com/api/media/assets/5adff7c5-1fc3-439c-ab4a-ae4797d231ff/original"><img src="https://media.summer.games/preview/v3/create/3d/store/emberling.jpg" alt="Hunyuan 3D 3.1 Pro: Original playful fire lizard creature for a colorful monster-collecting game, not based on any existing franchise.…" /></a>
   </Frame>
   <Frame caption="Prompt: Stylized toon cel-shaded low-poly 3D creature for a cozy collectible-creature game (Kubii Pets). Smooth glossy toon shading, warm saturated colors, NO realism, clean topology,…">
-    <a href="https://www.summerengine.com/api/media/assets/4e6847f0-89e3-4fda-a60a-07ed92fcb1e8/original"><img src="https://media.summer.games/preview/v3/create/3d/store/vallune.jpg" alt="Hunyuan 3D Pro: Stylized toon cel-shaded low-poly 3D creature for a cozy collectible-creature game (Kubii Pets). Smooth glossy toon…" /></a>
+    <a href="https://www.summerengine.com/api/media/assets/4e6847f0-89e3-4fda-a60a-07ed92fcb1e8/original"><img src="https://media.summer.games/preview/v3/create/3d/store/vallune.jpg" alt="Hunyuan 3D 3.1 Pro: Stylized toon cel-shaded low-poly 3D creature for a cozy collectible-creature game (Kubii Pets). Smooth glossy toon…" /></a>
   </Frame>
   <Frame caption="From a picture: Emberfox, a stylized fox creature with a flaming tail, cute game character">
-    <a href="https://www.summerengine.com/api/media/assets/5428a020-f8f3-459f-b44c-be85ef728641/original"><img src="https://media.summer.games/preview/v3/create/3d/store/emberfox.jpg" alt="Hunyuan 3D Pro: Emberfox, a stylized fox creature with a flaming tail, cute game character" /></a>
+    <a href="https://www.summerengine.com/api/media/assets/5428a020-f8f3-459f-b44c-be85ef728641/original"><img src="https://media.summer.games/preview/v3/create/3d/store/emberfox.jpg" alt="Hunyuan 3D 3.1 Pro: Emberfox, a stylized fox creature with a flaming tail, cute game character" /></a>
   </Frame>
 </Columns>
 </div>
@@ -142,10 +142,10 @@ Send these fields in `input`. The full JSON Schema is `inputSchema` in [`GET /v1
 
 | Field | Type | About |
 |---|---|---|
-| `kind` | `text-to-3d`, `image-to-3d` | Default `"text-to-3d"`. |
-| `prompt` | string | What to model. up to 600 characters |
+| `kind` | `text-to-3d`, `image-to-3d` | Supplied imageUrls or imageUrl select the source even when kind is text-to-3d. With no pictures, the default is text-to-3d. |
+| `prompt` | string | What to model from words, or a texture description for the supplied pictures. up to 600 characters |
 | `imageUrl` | string | A public picture of the object. up to 2048 characters |
-| `imageUrls` | array of string | Image-to-3d from 2 to 4 views of the same object. 2 to 4 items |
+| `imageUrls` | array of string | 2 to 4 views of one object for image-to-3d. Uses the selected model if it supports multiple views. A registered single-view model falls back to Meshy v6. Explicit pose or rig requests also force Meshy. For models with directional slots, array positions are front, left, back, right; include that model's required views. Models that take an image list receive it in the supplied order. 2 to 4 items |
 | `title` | string | up to 200 characters |
 | `assetIntent` | `character`, `object` | Character: a clean, riggable humanoid reference first. |
 | `referencePreparation` | `auto`, `always`, `never` | Clean up the picture before modeling it. Default `"auto"`. |
@@ -162,10 +162,10 @@ Send these fields in `input`. The full JSON Schema is `inputSchema` in [`GET /v1
 
 <div className="summer-gallery">
 <CardGroup cols={2}>
-  <Card title="TRELLIS Multi-image" href="/api/models/3d/trellis-multi" img="/images/api/tiles/3d.svg">`3d/trellis-multi`: \$0.062 per model</Card>
+  <Card title="TRELLIS Multi-image" href="/api/models/3d/trellis-multi" img="/images/api/tiles/3d.svg">`3d/trellis-multi`: \$0.02 per model</Card>
   <Card title="Rodin 2.5 Fast" href="/api/models/3d/rodin-2-5-fast" img="https://media.summer.games/preview/v3/create/3d/models/rodin-2-5-fast-chest.jpg">`3d/rodin-2.5-fast`: \$0.10 per model</Card>
   <Card title="Tripo H3.1" href="/api/models/3d/tripo-h3-1" img="https://media.summer.games/preview/v3/model-pages/tripo-h3-1/moss-turntable.jpg">`3d/tripo-h3.1`: \$0.20 per model</Card>
-  <Card title="Hunyuan 3D Rapid" href="/api/models/3d/hunyuan-3d-rapid" img="https://media.summer.games/preview/v3/model-pages/hunyuan-3d-3-1-rapid/moss-preview.jpg">`3d/hunyuan-3d-rapid`: \$0.225 per model</Card>
+  <Card title="Hunyuan 3D 3.1 Rapid" href="/api/models/3d/hunyuan-3d-rapid" img="https://media.summer.games/preview/v3/model-pages/hunyuan-3d-3-1-rapid/moss-preview.jpg">`3d/hunyuan-3d-rapid`: \$0.225 per model</Card>
 </CardGroup>
 </div>
 

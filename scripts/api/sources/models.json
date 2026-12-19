@@ -1368,6 +1368,240 @@
       }
     },
     {
+      "id": "image/gpt-image-2.6-flare",
+      "datedId": "image/gpt-image-2.6-flare-20261123",
+      "capability": "image",
+      "name": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "tags": [
+        "text-to-image",
+        "image-edit"
+      ],
+      "aliases": [],
+      "outputFormats": [
+        "png",
+        "jpg",
+        "webp"
+      ],
+      "latency": null,
+      "tier": "pro",
+      "commercialUse": true,
+      "wellTested": false,
+      "price": {
+        "unit": "call",
+        "price": "0.053",
+        "quantityField": "numImages",
+        "modifiers": [
+          {
+            "field": "removeBackground",
+            "equals": true,
+            "add": "0.018"
+          },
+          {
+            "field": "referenceImageUrl",
+            "set": true,
+            "price": "0.052"
+          }
+        ],
+        "priceUpdatedAt": "2026-11-23"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "description": "What to draw, or how to change the reference image.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "realistic",
+              "cartoon",
+              "anime",
+              "none"
+            ]
+          },
+          "aspectRatio": {
+            "description": "Default 1:1.",
+            "type": "string",
+            "enum": [
+              "1:1",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4",
+              "3:2",
+              "2:3",
+              "5:4",
+              "4:5",
+              "21:9"
+            ]
+          },
+          "width": {
+            "description": "Smallest width wanted, in pixels; give height too. Store key art: 1920 x 1080 at 16:9.",
+            "type": "integer",
+            "minimum": 64,
+            "maximum": 4096
+          },
+          "height": {
+            "description": "Smallest height wanted, in pixels; give width too.",
+            "type": "integer",
+            "minimum": 64,
+            "maximum": 4096
+          },
+          "numImages": {
+            "default": 1,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "referenceImageUrl": {
+            "description": "A public image URL to edit instead of drawing from nothing.",
+            "type": "string",
+            "maxLength": 2048
+          },
+          "removeBackground": {
+            "description": "Also cut out the background (transparent PNG); costs a removal per image.",
+            "type": "boolean"
+          },
+          "seed": {
+            "description": "Same seed and prompt, similar image (Nano Banana models).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "image/gpt-image-2.6-sunburst",
+      "datedId": "image/gpt-image-2.6-sunburst-20261124",
+      "capability": "image",
+      "name": "GPT Image 2.6 Sunburst",
+      "vendor": "OpenAI",
+      "tags": [
+        "text-to-image",
+        "image-edit"
+      ],
+      "aliases": [],
+      "outputFormats": [
+        "png",
+        "jpg",
+        "webp"
+      ],
+      "latency": null,
+      "tier": "pro",
+      "commercialUse": true,
+      "wellTested": false,
+      "price": {
+        "unit": "call",
+        "price": "0.053",
+        "quantityField": "numImages",
+        "modifiers": [
+          {
+            "field": "removeBackground",
+            "equals": true,
+            "add": "0.018"
+          },
+          {
+            "field": "referenceImageUrl",
+            "set": true,
+            "price": "0.052"
+          }
+        ],
+        "priceUpdatedAt": "2026-11-24"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "description": "What to draw, or how to change the reference image.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "realistic",
+              "cartoon",
+              "anime",
+              "none"
+            ]
+          },
+          "aspectRatio": {
+            "description": "Default 1:1.",
+            "type": "string",
+            "enum": [
+              "1:1",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4",
+              "3:2",
+              "2:3",
+              "5:4",
+              "4:5",
+              "21:9"
+            ]
+          },
+          "width": {
+            "description": "Smallest width wanted, in pixels; give height too. Store key art: 1920 x 1080 at 16:9.",
+            "type": "integer",
+            "minimum": 64,
+            "maximum": 4096
+          },
+          "height": {
+            "description": "Smallest height wanted, in pixels; give width too.",
+            "type": "integer",
+            "minimum": 64,
+            "maximum": 4096
+          },
+          "numImages": {
+            "default": 1,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "referenceImageUrl": {
+            "description": "A public image URL to edit instead of drawing from nothing.",
+            "type": "string",
+            "maxLength": 2048
+          },
+          "removeBackground": {
+            "description": "Also cut out the background (transparent PNG); costs a removal per image.",
+            "type": "boolean"
+          },
+          "seed": {
+            "description": "Same seed and prompt, similar image (Nano Banana models).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "image/gpt-image-2.5",
       "datedId": "image/gpt-image-2.5-20260925",
       "capability": "image",
@@ -1600,7 +1834,7 @@
       "id": "3d/hunyuan-3d",
       "datedId": "3d/hunyuan-3d-20260924",
       "capability": "3d",
-      "name": "Hunyuan 3D Pro",
+      "name": "Hunyuan 3D 3.1 Pro",
       "vendor": "Tencent",
       "tags": [
         "text-to-3d",
@@ -1641,7 +1875,7 @@
         "type": "object",
         "properties": {
           "kind": {
-            "default": "text-to-3d",
+            "description": "Supplied imageUrls or imageUrl select the source even when kind is text-to-3d. With no pictures, the default is text-to-3d.",
             "type": "string",
             "enum": [
               "text-to-3d",
@@ -1649,7 +1883,7 @@
             ]
           },
           "prompt": {
-            "description": "text-to-3d: what to model.",
+            "description": "What to model from words, or a texture description for the supplied pictures.",
             "type": "string",
             "minLength": 1,
             "maxLength": 600
@@ -1660,7 +1894,7 @@
             "maxLength": 2048
           },
           "imageUrls": {
-            "description": "image-to-3d from 2 to 4 views of the same object.",
+            "description": "2 to 4 views of one object for image-to-3d. Uses the selected model if it supports multiple views. A registered single-view model falls back to Meshy v6. Explicit pose or rig requests also force Meshy. For models with directional slots, array positions are front, left, back, right; include that model's required views. Models that take an image list receive it in the supplied order.",
             "minItems": 2,
             "maxItems": 4,
             "type": "array",
@@ -1797,7 +2031,7 @@
         "type": "object",
         "properties": {
           "kind": {
-            "default": "text-to-3d",
+            "description": "Supplied imageUrls or imageUrl select the source even when kind is text-to-3d. With no pictures, the default is text-to-3d.",
             "type": "string",
             "enum": [
               "text-to-3d",
@@ -1805,7 +2039,7 @@
             ]
           },
           "prompt": {
-            "description": "text-to-3d: what to model.",
+            "description": "What to model from words, or a texture description for the supplied pictures.",
             "type": "string",
             "minLength": 1,
             "maxLength": 600
@@ -1816,7 +2050,7 @@
             "maxLength": 2048
           },
           "imageUrls": {
-            "description": "image-to-3d from 2 to 4 views of the same object.",
+            "description": "2 to 4 views of one object for image-to-3d. Uses the selected model if it supports multiple views. A registered single-view model falls back to Meshy v6. Explicit pose or rig requests also force Meshy. For models with directional slots, array positions are front, left, back, right; include that model's required views. Models that take an image list receive it in the supplied order.",
             "minItems": 2,
             "maxItems": 4,
             "type": "array",
@@ -1952,7 +2186,7 @@
         "type": "object",
         "properties": {
           "kind": {
-            "default": "text-to-3d",
+            "description": "Supplied imageUrls or imageUrl select the source even when kind is text-to-3d. With no pictures, the default is text-to-3d.",
             "type": "string",
             "enum": [
               "text-to-3d",
@@ -1960,7 +2194,7 @@
             ]
           },
           "prompt": {
-            "description": "text-to-3d: what to model.",
+            "description": "What to model from words, or a texture description for the supplied pictures.",
             "type": "string",
             "minLength": 1,
             "maxLength": 600
@@ -1971,7 +2205,7 @@
             "maxLength": 2048
           },
           "imageUrls": {
-            "description": "image-to-3d from 2 to 4 views of the same object.",
+            "description": "2 to 4 views of one object for image-to-3d. Uses the selected model if it supports multiple views. A registered single-view model falls back to Meshy v6. Explicit pose or rig requests also force Meshy. For models with directional slots, array positions are front, left, back, right; include that model's required views. Models that take an image list receive it in the supplied order.",
             "minItems": 2,
             "maxItems": 4,
             "type": "array",
@@ -2068,7 +2302,7 @@
       "id": "3d/hunyuan-3d-rapid",
       "datedId": "3d/hunyuan-3d-rapid-20260924",
       "capability": "3d",
-      "name": "Hunyuan 3D Rapid",
+      "name": "Hunyuan 3D 3.1 Rapid",
       "vendor": "Tencent",
       "tags": [
         "text-to-3d",
@@ -2107,7 +2341,7 @@
         "type": "object",
         "properties": {
           "kind": {
-            "default": "text-to-3d",
+            "description": "Supplied imageUrls or imageUrl select the source even when kind is text-to-3d. With no pictures, the default is text-to-3d.",
             "type": "string",
             "enum": [
               "text-to-3d",
@@ -2115,7 +2349,7 @@
             ]
           },
           "prompt": {
-            "description": "text-to-3d: what to model.",
+            "description": "What to model from words, or a texture description for the supplied pictures.",
             "type": "string",
             "minLength": 1,
             "maxLength": 600
@@ -2126,7 +2360,7 @@
             "maxLength": 2048
           },
           "imageUrls": {
-            "description": "image-to-3d from 2 to 4 views of the same object.",
+            "description": "2 to 4 views of one object for image-to-3d. Uses the selected model if it supports multiple views. A registered single-view model falls back to Meshy v6. Explicit pose or rig requests also force Meshy. For models with directional slots, array positions are front, left, back, right; include that model's required views. Models that take an image list receive it in the supplied order.",
             "minItems": 2,
             "maxItems": 4,
             "type": "array",
@@ -2263,7 +2497,7 @@
         "type": "object",
         "properties": {
           "kind": {
-            "default": "text-to-3d",
+            "description": "Supplied imageUrls or imageUrl select the source even when kind is text-to-3d. With no pictures, the default is text-to-3d.",
             "type": "string",
             "enum": [
               "text-to-3d",
@@ -2271,7 +2505,7 @@
             ]
           },
           "prompt": {
-            "description": "text-to-3d: what to model.",
+            "description": "What to model from words, or a texture description for the supplied pictures.",
             "type": "string",
             "minLength": 1,
             "maxLength": 600
@@ -2282,7 +2516,7 @@
             "maxLength": 2048
           },
           "imageUrls": {
-            "description": "image-to-3d from 2 to 4 views of the same object.",
+            "description": "2 to 4 views of one object for image-to-3d. Uses the selected model if it supports multiple views. A registered single-view model falls back to Meshy v6. Explicit pose or rig requests also force Meshy. For models with directional slots, array positions are front, left, back, right; include that model's required views. Models that take an image list receive it in the supplied order.",
             "minItems": 2,
             "maxItems": 4,
             "type": "array",
@@ -2419,7 +2653,7 @@
         "type": "object",
         "properties": {
           "kind": {
-            "default": "text-to-3d",
+            "description": "Supplied imageUrls or imageUrl select the source even when kind is text-to-3d. With no pictures, the default is text-to-3d.",
             "type": "string",
             "enum": [
               "text-to-3d",
@@ -2427,7 +2661,7 @@
             ]
           },
           "prompt": {
-            "description": "text-to-3d: what to model.",
+            "description": "What to model from words, or a texture description for the supplied pictures.",
             "type": "string",
             "minLength": 1,
             "maxLength": 600
@@ -2438,7 +2672,7 @@
             "maxLength": 2048
           },
           "imageUrls": {
-            "description": "image-to-3d from 2 to 4 views of the same object.",
+            "description": "2 to 4 views of one object for image-to-3d. Uses the selected model if it supports multiple views. A registered single-view model falls back to Meshy v6. Explicit pose or rig requests also force Meshy. For models with directional slots, array positions are front, left, back, right; include that model's required views. Models that take an image list receive it in the supplied order.",
             "minItems": 2,
             "maxItems": 4,
             "type": "array",
@@ -2580,7 +2814,7 @@
         "type": "object",
         "properties": {
           "kind": {
-            "default": "text-to-3d",
+            "description": "Supplied imageUrls or imageUrl select the source even when kind is text-to-3d. With no pictures, the default is text-to-3d.",
             "type": "string",
             "enum": [
               "text-to-3d",
@@ -2588,7 +2822,7 @@
             ]
           },
           "prompt": {
-            "description": "text-to-3d: what to model.",
+            "description": "What to model from words, or a texture description for the supplied pictures.",
             "type": "string",
             "minLength": 1,
             "maxLength": 600
@@ -2599,7 +2833,7 @@
             "maxLength": 2048
           },
           "imageUrls": {
-            "description": "image-to-3d from 2 to 4 views of the same object.",
+            "description": "2 to 4 views of one object for image-to-3d. Uses the selected model if it supports multiple views. A registered single-view model falls back to Meshy v6. Explicit pose or rig requests also force Meshy. For models with directional slots, array positions are front, left, back, right; include that model's required views. Models that take an image list receive it in the supplied order.",
             "minItems": 2,
             "maxItems": 4,
             "type": "array",
@@ -2730,7 +2964,7 @@
         "type": "object",
         "properties": {
           "kind": {
-            "default": "text-to-3d",
+            "description": "Supplied imageUrls or imageUrl select the source even when kind is text-to-3d. With no pictures, the default is text-to-3d.",
             "type": "string",
             "enum": [
               "text-to-3d",
@@ -2738,7 +2972,7 @@
             ]
           },
           "prompt": {
-            "description": "text-to-3d: what to model.",
+            "description": "What to model from words, or a texture description for the supplied pictures.",
             "type": "string",
             "minLength": 1,
             "maxLength": 600
@@ -2749,7 +2983,7 @@
             "maxLength": 2048
           },
           "imageUrls": {
-            "description": "image-to-3d from 2 to 4 views of the same object.",
+            "description": "2 to 4 views of one object for image-to-3d. Uses the selected model if it supports multiple views. A registered single-view model falls back to Meshy v6. Explicit pose or rig requests also force Meshy. For models with directional slots, array positions are front, left, back, right; include that model's required views. Models that take an image list receive it in the supplied order.",
             "minItems": 2,
             "maxItems": 4,
             "type": "array",
@@ -2886,7 +3120,7 @@
         "type": "object",
         "properties": {
           "kind": {
-            "default": "text-to-3d",
+            "description": "Supplied imageUrls or imageUrl select the source even when kind is text-to-3d. With no pictures, the default is text-to-3d.",
             "type": "string",
             "enum": [
               "text-to-3d",
@@ -2894,7 +3128,7 @@
             ]
           },
           "prompt": {
-            "description": "text-to-3d: what to model.",
+            "description": "What to model from words, or a texture description for the supplied pictures.",
             "type": "string",
             "minLength": 1,
             "maxLength": 600
@@ -2905,7 +3139,7 @@
             "maxLength": 2048
           },
           "imageUrls": {
-            "description": "image-to-3d from 2 to 4 views of the same object.",
+            "description": "2 to 4 views of one object for image-to-3d. Uses the selected model if it supports multiple views. A registered single-view model falls back to Meshy v6. Explicit pose or rig requests also force Meshy. For models with directional slots, array positions are front, left, back, right; include that model's required views. Models that take an image list receive it in the supplied order.",
             "minItems": 2,
             "maxItems": 4,
             "type": "array",
@@ -3042,7 +3276,7 @@
         "type": "object",
         "properties": {
           "kind": {
-            "default": "text-to-3d",
+            "description": "Supplied imageUrls or imageUrl select the source even when kind is text-to-3d. With no pictures, the default is text-to-3d.",
             "type": "string",
             "enum": [
               "text-to-3d",
@@ -3050,7 +3284,7 @@
             ]
           },
           "prompt": {
-            "description": "text-to-3d: what to model.",
+            "description": "What to model from words, or a texture description for the supplied pictures.",
             "type": "string",
             "minLength": 1,
             "maxLength": 600
@@ -3061,7 +3295,7 @@
             "maxLength": 2048
           },
           "imageUrls": {
-            "description": "image-to-3d from 2 to 4 views of the same object.",
+            "description": "2 to 4 views of one object for image-to-3d. Uses the selected model if it supports multiple views. A registered single-view model falls back to Meshy v6. Explicit pose or rig requests also force Meshy. For models with directional slots, array positions are front, left, back, right; include that model's required views. Models that take an image list receive it in the supplied order.",
             "minItems": 2,
             "maxItems": 4,
             "type": "array",
@@ -3191,7 +3425,7 @@
         "type": "object",
         "properties": {
           "kind": {
-            "default": "text-to-3d",
+            "description": "Supplied imageUrls or imageUrl select the source even when kind is text-to-3d. With no pictures, the default is text-to-3d.",
             "type": "string",
             "enum": [
               "text-to-3d",
@@ -3199,7 +3433,7 @@
             ]
           },
           "prompt": {
-            "description": "text-to-3d: what to model.",
+            "description": "What to model from words, or a texture description for the supplied pictures.",
             "type": "string",
             "minLength": 1,
             "maxLength": 600
@@ -3210,7 +3444,7 @@
             "maxLength": 2048
           },
           "imageUrls": {
-            "description": "image-to-3d from 2 to 4 views of the same object.",
+            "description": "2 to 4 views of one object for image-to-3d. Uses the selected model if it supports multiple views. A registered single-view model falls back to Meshy v6. Explicit pose or rig requests also force Meshy. For models with directional slots, array positions are front, left, back, right; include that model's required views. Models that take an image list receive it in the supplied order.",
             "minItems": 2,
             "maxItems": 4,
             "type": "array",
@@ -3340,7 +3574,7 @@
         "type": "object",
         "properties": {
           "kind": {
-            "default": "text-to-3d",
+            "description": "Supplied imageUrls or imageUrl select the source even when kind is text-to-3d. With no pictures, the default is text-to-3d.",
             "type": "string",
             "enum": [
               "text-to-3d",
@@ -3348,7 +3582,7 @@
             ]
           },
           "prompt": {
-            "description": "text-to-3d: what to model.",
+            "description": "What to model from words, or a texture description for the supplied pictures.",
             "type": "string",
             "minLength": 1,
             "maxLength": 600
@@ -3359,7 +3593,7 @@
             "maxLength": 2048
           },
           "imageUrls": {
-            "description": "image-to-3d from 2 to 4 views of the same object.",
+            "description": "2 to 4 views of one object for image-to-3d. Uses the selected model if it supports multiple views. A registered single-view model falls back to Meshy v6. Explicit pose or rig requests also force Meshy. For models with directional slots, array positions are front, left, back, right; include that model's required views. Models that take an image list receive it in the supplied order.",
             "minItems": 2,
             "maxItems": 4,
             "type": "array",
@@ -3475,12 +3709,12 @@
       "wellTested": false,
       "price": {
         "unit": "call",
-        "price": "0.522",
+        "price": "0.48",
         "modifiers": [
           {
             "field": "rig",
             "equals": true,
-            "add": "1.12"
+            "add": "1.52"
           }
         ],
         "priceUpdatedAt": "2026-10-24"
@@ -3489,7 +3723,7 @@
         "type": "object",
         "properties": {
           "kind": {
-            "default": "text-to-3d",
+            "description": "Supplied imageUrls or imageUrl select the source even when kind is text-to-3d. With no pictures, the default is text-to-3d.",
             "type": "string",
             "enum": [
               "text-to-3d",
@@ -3497,7 +3731,7 @@
             ]
           },
           "prompt": {
-            "description": "text-to-3d: what to model.",
+            "description": "What to model from words, or a texture description for the supplied pictures.",
             "type": "string",
             "minLength": 1,
             "maxLength": 600
@@ -3508,7 +3742,7 @@
             "maxLength": 2048
           },
           "imageUrls": {
-            "description": "image-to-3d from 2 to 4 views of the same object.",
+            "description": "2 to 4 views of one object for image-to-3d. Uses the selected model if it supports multiple views. A registered single-view model falls back to Meshy v6. Explicit pose or rig requests also force Meshy. For models with directional slots, array positions are front, left, back, right; include that model's required views. Models that take an image list receive it in the supplied order.",
             "minItems": 2,
             "maxItems": 4,
             "type": "array",
@@ -3624,12 +3858,12 @@
       "wellTested": false,
       "price": {
         "unit": "call",
-        "price": "0.462",
+        "price": "0.42",
         "modifiers": [
           {
             "field": "rig",
             "equals": true,
-            "add": "1.18"
+            "add": "1.58"
           }
         ],
         "priceUpdatedAt": "2026-10-24"
@@ -3638,7 +3872,7 @@
         "type": "object",
         "properties": {
           "kind": {
-            "default": "text-to-3d",
+            "description": "Supplied imageUrls or imageUrl select the source even when kind is text-to-3d. With no pictures, the default is text-to-3d.",
             "type": "string",
             "enum": [
               "text-to-3d",
@@ -3646,7 +3880,7 @@
             ]
           },
           "prompt": {
-            "description": "text-to-3d: what to model.",
+            "description": "What to model from words, or a texture description for the supplied pictures.",
             "type": "string",
             "minLength": 1,
             "maxLength": 600
@@ -3657,7 +3891,7 @@
             "maxLength": 2048
           },
           "imageUrls": {
-            "description": "image-to-3d from 2 to 4 views of the same object.",
+            "description": "2 to 4 views of one object for image-to-3d. Uses the selected model if it supports multiple views. A registered single-view model falls back to Meshy v6. Explicit pose or rig requests also force Meshy. For models with directional slots, array positions are front, left, back, right; include that model's required views. Models that take an image list receive it in the supplied order.",
             "minItems": 2,
             "maxItems": 4,
             "type": "array",
@@ -3787,7 +4021,7 @@
         "type": "object",
         "properties": {
           "kind": {
-            "default": "text-to-3d",
+            "description": "Supplied imageUrls or imageUrl select the source even when kind is text-to-3d. With no pictures, the default is text-to-3d.",
             "type": "string",
             "enum": [
               "text-to-3d",
@@ -3795,7 +4029,7 @@
             ]
           },
           "prompt": {
-            "description": "text-to-3d: what to model.",
+            "description": "What to model from words, or a texture description for the supplied pictures.",
             "type": "string",
             "minLength": 1,
             "maxLength": 600
@@ -3806,7 +4040,7 @@
             "maxLength": 2048
           },
           "imageUrls": {
-            "description": "image-to-3d from 2 to 4 views of the same object.",
+            "description": "2 to 4 views of one object for image-to-3d. Uses the selected model if it supports multiple views. A registered single-view model falls back to Meshy v6. Explicit pose or rig requests also force Meshy. For models with directional slots, array positions are front, left, back, right; include that model's required views. Models that take an image list receive it in the supplied order.",
             "minItems": 2,
             "maxItems": 4,
             "type": "array",
@@ -3922,12 +4156,12 @@
       "wellTested": false,
       "price": {
         "unit": "call",
-        "price": "0.062",
+        "price": "0.02",
         "modifiers": [
           {
             "field": "rig",
             "equals": true,
-            "add": "1.58"
+            "add": "1.98"
           }
         ],
         "priceUpdatedAt": "2026-10-24"
@@ -3936,7 +4170,7 @@
         "type": "object",
         "properties": {
           "kind": {
-            "default": "text-to-3d",
+            "description": "Supplied imageUrls or imageUrl select the source even when kind is text-to-3d. With no pictures, the default is text-to-3d.",
             "type": "string",
             "enum": [
               "text-to-3d",
@@ -3944,7 +4178,7 @@
             ]
           },
           "prompt": {
-            "description": "text-to-3d: what to model.",
+            "description": "What to model from words, or a texture description for the supplied pictures.",
             "type": "string",
             "minLength": 1,
             "maxLength": 600
@@ -3955,7 +4189,7 @@
             "maxLength": 2048
           },
           "imageUrls": {
-            "description": "image-to-3d from 2 to 4 views of the same object.",
+            "description": "2 to 4 views of one object for image-to-3d. Uses the selected model if it supports multiple views. A registered single-view model falls back to Meshy v6. Explicit pose or rig requests also force Meshy. For models with directional slots, array positions are front, left, back, right; include that model's required views. Models that take an image list receive it in the supplied order.",
             "minItems": 2,
             "maxItems": 4,
             "type": "array",
@@ -4093,6 +4327,11 @@
             "type": "string",
             "maxLength": 2048
           },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
+            "type": "string",
+            "maxLength": 2048
+          },
           "referenceImageUrls": {
             "description": "Reference to video: public images of the characters, props or style to keep (with a reference model, e.g. kling-4-ref). Motion transfer: the character to move.",
             "minItems": 1,
@@ -4200,6 +4439,11 @@
             "type": "string",
             "maxLength": 2048
           },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
+            "type": "string",
+            "maxLength": 2048
+          },
           "referenceImageUrls": {
             "description": "Reference to video: public images of the characters, props or style to keep (with a reference model, e.g. kling-4-ref). Motion transfer: the character to move.",
             "minItems": 1,
@@ -4299,6 +4543,11 @@
           },
           "imageUrl": {
             "description": "A public image URL to animate (image to video).",
+            "type": "string",
+            "maxLength": 2048
+          },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
             "type": "string",
             "maxLength": 2048
           },
@@ -4402,6 +4651,11 @@
           },
           "imageUrl": {
             "description": "A public image URL to animate (image to video).",
+            "type": "string",
+            "maxLength": 2048
+          },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
             "type": "string",
             "maxLength": 2048
           },
@@ -4509,6 +4763,11 @@
           },
           "imageUrl": {
             "description": "A public image URL to animate (image to video).",
+            "type": "string",
+            "maxLength": 2048
+          },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
             "type": "string",
             "maxLength": 2048
           },
@@ -4621,6 +4880,11 @@
           },
           "imageUrl": {
             "description": "A public image URL to animate (image to video).",
+            "type": "string",
+            "maxLength": 2048
+          },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
             "type": "string",
             "maxLength": 2048
           },
@@ -4737,6 +5001,11 @@
             "type": "string",
             "maxLength": 2048
           },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
+            "type": "string",
+            "maxLength": 2048
+          },
           "referenceImageUrls": {
             "description": "Reference to video: public images of the characters, props or style to keep (with a reference model, e.g. kling-4-ref). Motion transfer: the character to move.",
             "minItems": 1,
@@ -4835,6 +5104,11 @@
           },
           "imageUrl": {
             "description": "A public image URL to animate (image to video).",
+            "type": "string",
+            "maxLength": 2048
+          },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
             "type": "string",
             "maxLength": 2048
           },
@@ -4949,6 +5223,11 @@
             "type": "string",
             "maxLength": 2048
           },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
+            "type": "string",
+            "maxLength": 2048
+          },
           "referenceImageUrls": {
             "description": "Reference to video: public images of the characters, props or style to keep (with a reference model, e.g. kling-4-ref). Motion transfer: the character to move.",
             "minItems": 1,
@@ -5035,18 +5314,18 @@
       "wellTested": false,
       "price": {
         "unit": "output_second",
-        "price": "0.01",
+        "price": "0.02",
         "quantityField": "duration",
         "modifiers": [
           {
             "field": "resolution",
             "equals": "1080p",
-            "price": "0.03"
+            "price": "0.06"
           },
           {
             "field": "resolution",
             "equals": "2k",
-            "price": "0.03"
+            "price": "0.06"
           }
         ],
         "priceUpdatedAt": "2026-10-24"
@@ -5062,6 +5341,11 @@
           },
           "imageUrl": {
             "description": "A public image URL to animate (image to video).",
+            "type": "string",
+            "maxLength": 2048
+          },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
             "type": "string",
             "maxLength": 2048
           },
@@ -5172,6 +5456,11 @@
             "type": "string",
             "maxLength": 2048
           },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
+            "type": "string",
+            "maxLength": 2048
+          },
           "referenceImageUrls": {
             "description": "Reference to video: public images of the characters, props or style to keep (with a reference model, e.g. kling-4-ref). Motion transfer: the character to move.",
             "minItems": 1,
@@ -5258,18 +5547,18 @@
       "wellTested": false,
       "price": {
         "unit": "output_second",
-        "price": "0.026",
+        "price": "0.04",
         "quantityField": "duration",
         "modifiers": [
           {
             "field": "resolution",
             "equals": "480P",
-            "price": "0.01625"
+            "price": "0.025"
           },
           {
             "field": "resolution",
             "equals": "1080P",
-            "price": "0.052"
+            "price": "0.08"
           }
         ],
         "priceUpdatedAt": "2026-10-24"
@@ -5285,6 +5574,11 @@
           },
           "imageUrl": {
             "description": "A public image URL to animate (image to video).",
+            "type": "string",
+            "maxLength": 2048
+          },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
             "type": "string",
             "maxLength": 2048
           },
@@ -5395,6 +5689,11 @@
             "type": "string",
             "maxLength": 2048
           },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
+            "type": "string",
+            "maxLength": 2048
+          },
           "referenceImageUrls": {
             "description": "Reference to video: public images of the characters, props or style to keep (with a reference model, e.g. kling-4-ref). Motion transfer: the character to move.",
             "minItems": 1,
@@ -5499,6 +5798,11 @@
           },
           "imageUrl": {
             "description": "A public image URL to animate (image to video).",
+            "type": "string",
+            "maxLength": 2048
+          },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
             "type": "string",
             "maxLength": 2048
           },
@@ -5609,6 +5913,11 @@
             "type": "string",
             "maxLength": 2048
           },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
+            "type": "string",
+            "maxLength": 2048
+          },
           "referenceImageUrls": {
             "description": "Reference to video: public images of the characters, props or style to keep (with a reference model, e.g. kling-4-ref). Motion transfer: the character to move.",
             "minItems": 1,
@@ -5713,6 +6022,11 @@
           },
           "imageUrl": {
             "description": "A public image URL to animate (image to video).",
+            "type": "string",
+            "maxLength": 2048
+          },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
             "type": "string",
             "maxLength": 2048
           },
@@ -5832,6 +6146,11 @@
             "type": "string",
             "maxLength": 2048
           },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
+            "type": "string",
+            "maxLength": 2048
+          },
           "referenceImageUrls": {
             "description": "Reference to video: public images of the characters, props or style to keep (with a reference model, e.g. kling-4-ref). Motion transfer: the character to move.",
             "minItems": 1,
@@ -5930,6 +6249,11 @@
           },
           "imageUrl": {
             "description": "A public image URL to animate (image to video).",
+            "type": "string",
+            "maxLength": 2048
+          },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
             "type": "string",
             "maxLength": 2048
           },
@@ -6043,6 +6367,11 @@
             "type": "string",
             "maxLength": 2048
           },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
+            "type": "string",
+            "maxLength": 2048
+          },
           "referenceImageUrls": {
             "description": "Reference to video: public images of the characters, props or style to keep (with a reference model, e.g. kling-4-ref). Motion transfer: the character to move.",
             "minItems": 1,
@@ -6147,6 +6476,11 @@
           },
           "imageUrl": {
             "description": "A public image URL to animate (image to video).",
+            "type": "string",
+            "maxLength": 2048
+          },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
             "type": "string",
             "maxLength": 2048
           },
@@ -6257,6 +6591,11 @@
             "type": "string",
             "maxLength": 2048
           },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
+            "type": "string",
+            "maxLength": 2048
+          },
           "referenceImageUrls": {
             "description": "Reference to video: public images of the characters, props or style to keep (with a reference model, e.g. kling-4-ref). Motion transfer: the character to move.",
             "minItems": 1,
@@ -6361,6 +6700,11 @@
           },
           "imageUrl": {
             "description": "A public image URL to animate (image to video).",
+            "type": "string",
+            "maxLength": 2048
+          },
+          "endImageUrl": {
+            "description": "With imageUrl: the last frame. The same image as imageUrl makes a seamless loop. Models with an end frame: Seedance, Kling 3, Wan, Vidu, LTX 2.5, Luma, MiniMax.",
             "type": "string",
             "maxLength": 2048
           },
@@ -7231,18 +7575,18 @@
       "wellTested": false,
       "price": {
         "unit": "output_second",
-        "price": "0.01",
+        "price": "0.02",
         "quantityField": "duration",
         "modifiers": [
           {
             "field": "resolution",
             "equals": "1080p",
-            "price": "0.03"
+            "price": "0.06"
           },
           {
             "field": "resolution",
             "equals": "2k",
-            "price": "0.03"
+            "price": "0.06"
           }
         ],
         "priceUpdatedAt": "2026-10-24"
@@ -10211,7 +10555,7 @@
       "wellTested": false,
       "price": {
         "unit": "1k_characters",
-        "price": "0.015",
+        "price": "0.03",
         "quantityField": "text",
         "modifiers": [],
         "priceUpdatedAt": "2026-10-24"
@@ -10388,7 +10732,7 @@
       "wellTested": false,
       "price": {
         "unit": "1k_characters",
-        "price": "0.002",
+        "price": "0.004",
         "quantityField": "text",
         "modifiers": [],
         "priceUpdatedAt": "2026-10-24"
@@ -11839,7 +12183,7 @@
       "wellTested": false,
       "price": {
         "unit": "output_second",
-        "price": "0.01",
+        "price": "0.015",
         "quantityField": "durationSeconds",
         "modifiers": [],
         "priceUpdatedAt": "2026-10-24"

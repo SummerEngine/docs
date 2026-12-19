@@ -233,7 +233,7 @@ ffmpeg -i title_loop.mp4 -filter_complex "[0:v]split[f][b];[b]reverse[r];[f][r]c
 
 For a ping-pong loop, ask for the camera move in the prompt: "a very slow, gentle push in toward the lantern, steady and smooth", and leave camera movement out of `negativePrompt`.
 
-**Other models for this step.** [Veo 3.1 Lite](/api/models/video/veo3-1-lite) makes cheap ambient loop drafts for menus and loading screens (\$0.05 per second). [MiniMax H3 Max Turbo](/api/models/video/minimax-h3-max-turbo) is the low-cost way to try many takes (\$0.026 per second). [Kling 3.0 Standard](/api/models/video/kling-3) is the default video model, with fluid motion (\$0.14 per second). [Vidu Q4](/api/models/video/vidu-q4) gives smooth, steady motion from one frame, good for idle loops. Draft three takes on a cheap model, then run the best prompt on the final one.
+**Other models for this step.** [Veo 3.1 Lite](/api/models/video/veo3-1-lite) makes cheap ambient loop drafts for menus and loading screens (\$0.05 per second). [MiniMax H3 Max Turbo](/api/models/video/minimax-h3-max-turbo) is the low-cost way to try many takes (\$0.04 per second). [Kling 3.0 Standard](/api/models/video/kling-3) is the default video model, with fluid motion (\$0.14 per second). [Vidu Q4](/api/models/video/vidu-q4) gives smooth, steady motion from one frame, good for idle loops. Draft three takes on a cheap model, then run the best prompt on the final one.
 
 ## Step 3: menu music that loops without a gap
 

@@ -2,7 +2,7 @@
   "source": {
     "repo": "SummerEngine/PublicSummerEngine",
     "path": "config/models/model-pages.json",
-    "commit": "99d0b07c61c117307b5a45b2a134d084703b2bf4"
+    "commit": "bd6453ea2d2f88fd634c140b56b6b9eb50c04626"
   },
   "notes": {
     "image/nano-banana-2.1": {
@@ -101,8 +101,24 @@
         "Editing an existing image with detailed, multi-part instructions."
       ]
     },
+    "image/gpt-image-2.6-flare": {
+      "tagline": "Fast image generation for concept sketches and visual variations.",
+      "gameUses": [
+        "Try several lighting treatments for a level.",
+        "Explore silhouettes for props and characters.",
+        "Change the palette of a reference image."
+      ]
+    },
+    "image/gpt-image-2.6-sunburst": {
+      "tagline": "Detailed compositions and precise edits that preserve characters and props.",
+      "gameUses": [
+        "Refine lettering and layout on a store capsule.",
+        "Revise a character sheet using visual references.",
+        "Adjust a prop while preserving the surrounding scene."
+      ]
+    },
     "image/gpt-image-2.5": {
-      "tagline": "OpenAI's top-ranked image model, with real light, exact text and faithful edits.",
+      "tagline": "Generate detailed key art, lettering and edits from a reference image.",
       "gameUses": [
         "Key art and store capsules with exact titles.",
         "Editing a character sheet while keeping the rest of the image intact.",

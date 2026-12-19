@@ -18,7 +18,7 @@ One good 3D prop is easy now. Thirty props that look like they came from the sam
 |---|---|---|---|
 | 1. Kit concept sheet | [GPT Image 2.5](/api/models/image/gpt-image-2-5) `image/gpt-image-2.5` | Follows a long brief with many named pieces and keeps them separate and uncropped, so one picture sets the style of the whole kit. | \$0.053 |
 | 2. One picture per piece x 24 | [Nano Banana 2.1](/api/models/image/nano-banana-2-1) `image/nano-banana-2.1` | Edits from the concept sheet, so every piece keeps the sheet's style, and it draws one clean, centered object that image-to-3D reads well. | \$0.96 |
-| 3. 3D model per piece x 24 | [Hunyuan 3D Pro](/api/models/3d/hunyuan-3d) `3d/hunyuan-3d` | The default 3D model: high-quality geometry and textures from one picture, and targetPolycount keeps every piece light enough to place dozens of times. | \$13.608 |
+| 3. 3D model per piece x 24 | [Hunyuan 3D 3.1 Pro](/api/models/3d/hunyuan-3d) `3d/hunyuan-3d` | The default 3D model: high-quality geometry and textures from one picture, and targetPolycount keeps every piece light enough to place dozens of times. | \$13.608 |
 | | | **Total** | **\$14.621** |
 
 **\$14.621 for the whole chain**, at each model's list price:
@@ -311,7 +311,7 @@ Polygon budgets that work for a kit:
 
 Keep the pieces of one kit within about twice each other's budget. A dense pillar next to a plain wall reads as "this pillar is special", when it should read as part of the set.
 
-**Other models for this step.** [Rodin 2.5 Fast](/api/models/3d/rodin-2-5-fast) makes light meshes up to 20K faces for background props at a low price (\$0.10 per model). [Hunyuan 3D Rapid](/api/models/3d/hunyuan-3d-rapid) is for blockout meshes to check layout and scale before the final pieces (\$0.225 per model). [Tripo P2](/api/models/3d/tripo-p2) builds clean quad meshes at a controlled face budget when an artist will edit them (\$1.10 per model). [Trellis 2](/api/models/3d/trellis-2) is a good second opinion on thin shapes, such as a lantern post or a spear, that come back too thick. For one sculpt-level hero piece, [Hi3D V3.0](/api/models/3d/hi3d-v3) has the finest detail.
+**Other models for this step.** [Rodin 2.5 Fast](/api/models/3d/rodin-2-5-fast) makes light meshes up to 20K faces for background props at a low price (\$0.10 per model). [Hunyuan 3D 3.1 Rapid](/api/models/3d/hunyuan-3d-rapid) is for blockout meshes to check layout and scale before the final pieces (\$0.225 per model). [Tripo P2](/api/models/3d/tripo-p2) builds clean quad meshes at a controlled face budget when an artist will edit them (\$1.10 per model). [Trellis 2](/api/models/3d/trellis-2) is a good second opinion on thin shapes, such as a lantern post or a spear, that come back too thick. For one sculpt-level hero piece, [Hi3D V3.0](/api/models/3d/hi3d-v3) has the finest detail.
 
 ## Make the whole kit in batches
 
