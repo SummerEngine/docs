@@ -9,7 +9,7 @@ icon: "terminal"
 
 ## What is the CLI?
 
-Summer is the game engine built for AI. The `summer` CLI (npm package `summer-engine`) installs the engine, creates projects, runs the engine, and connects your AI agent (Claude Code, Codex, Cursor, Devin Desktop and [many more](/mcp/agents)) to Summer Engine. Your agent then starts the MCP server itself. You chat with the AI in your IDE, and the AI uses MCP tools to manipulate scenes, run the game, and debug.
+The `summer` CLI (npm package `summer-engine`) connects a coding agent to Summer Editor. [Install the editor](/essentials/installation), open a project and [connect your agent](#connect-your-agent). The CLI can also sign you in and run cloud operations.
 
 Use `npx summer-engine` (no install) or `summer` after you install it:
 
@@ -27,6 +27,10 @@ npx -y summer-engine@latest setup <agent> --cli --yes
 Then `summer ops search "<words>"` finds any operation, signed in or not, and `summer <area> <action>` runs it. See [Operations from the shell](/mcp/cli-reference#operations-from-the-shell).
 
 ## Install the Engine
+
+<Note>
+The install, create and run commands on this page are for the older Summer Engine. For Summer Editor, [download the app](/essentials/installation) and use [local MCP](/mcp/setup).
+</Note>
 
 ```bash
 npx summer-engine install
@@ -66,7 +70,7 @@ One command writes the MCP config for your agent and installs the Summer skills:
 npx -y summer-engine@latest setup <agent> --yes
 ```
 
-The agent spawns `summer mcp` when it connects. You don't run it manually. To edit the config by hand, add this to your agent's MCP config:
+The agent spawns `summer mcp` when it connects. You don't run it manually. After restarting the agent, [check the connection](/mcp/setup#check-that-it-works) with `editor_help` and `editor_exec`. For manual setup on macOS or Linux, use this configuration. On Windows, use the [Windows example](/mcp/setup#manual-configuration).
 
 ```json
 {

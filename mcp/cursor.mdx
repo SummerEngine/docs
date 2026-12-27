@@ -6,13 +6,16 @@ icon: "mouse-pointer"
 "twitter:image": "https://docs.summerengine.com/images/og/mcp-cursor.jpg"
 ---
 
+import EditorCheck from "/snippets/mcp-editor-check.mdx";
+import EditorTroubleshooting from "/snippets/mcp-editor-troubleshooting.mdx";
+
 {/* Do not reintroduce a hardcoded MCP tool count here. The tool list grows every release and a baked-in number has already gone stale twice. */}
 
 ## Summer Engine in Cursor
 
 Summer is the game engine built for AI. Cursor is an AI code editor that supports MCP. With Summer Engine's MCP integration, you can build games without leaving Cursor: the AI adds nodes to your scenes, sets properties, imports assets, runs the game, and debugs errors, all through the same chat you use for code.
 
-This guide walks you through two setup options: a one-click install link (when supported) and manual configuration, which always works.
+Install **Node.js 22+** for the local MCP server. Open your project in **Summer Editor** to use its tools.
 
 <Tip>
 **Fastest path.** `npx -y summer-engine@latest setup cursor --yes` writes the config below into `~/.cursor/mcp.json`, installs the skill library to `~/.agents/skills` (Cursor reads this agentskills.io folder), and runs `summer doctor`. It also adds the Summer Games MCP (`summer-games`: friends, parties and messages as you); choose **Connect** next to it in Cursor's MCP settings to sign in. The steps that follow are the manual version of the same thing.
@@ -20,7 +23,7 @@ This guide walks you through two setup options: a one-click install link (when s
 
 ## Option 1: One-Click Install
 
-Cursor supports MCP install deeplinks. Click the link below to add Summer Engine to your MCP servers:
+On Windows, use the setup command above or the Windows config in Option 2. On macOS and Linux, you can install the local server with this link.
 
 <Card
   title="Add Summer Engine to Cursor"
@@ -51,7 +54,7 @@ Create the file if it doesn't exist. If it does, add the `summer-engine` entry t
 
 <CodeGroup>
 
-```json New file (.cursor/mcp.json)
+```json macOS and Linux
 {
   "mcpServers": {
     "summer-engine": {
@@ -62,13 +65,12 @@ Create the file if it doesn't exist. If it does, add the `summer-engine` entry t
 }
 ```
 
-```json Adding to existing mcpServers
+```json Windows
 {
   "mcpServers": {
-    "other-server": { ... },
     "summer-engine": {
-      "command": "npx",
-      "args": ["-y", "summer-engine@latest", "mcp"]
+      "command": "cmd.exe",
+      "args": ["/c", "npx", "-y", "summer-engine@latest", "mcp"]
     }
   }
 }
@@ -78,15 +80,13 @@ Create the file if it doesn't exist. If it does, add the `summer-engine` entry t
 
 ### Step 3: Restart Cursor
 
-Close and reopen Cursor so it loads the new MCP config. The MCP server starts when Cursor starts; it doesn't connect to the engine until you first use a Summer Engine tool.
+Close and reopen Cursor so it loads the new MCP config.
 
 ### Step 4: Verify
 
-1. Open **Cursor Settings** (Cmd+, or Ctrl+,)
-2. Go to **MCP** (or search for "MCP")
-3. You should see **summer-engine** listed, with its tools available
+Open **Cursor Settings → MCP** and confirm that `summer-engine` is enabled.
 
-If you don't see it, check that the JSON is valid (no trailing commas, proper quotes) and that the file path is correct.
+<EditorCheck />
 
 ## Cloud work only: connect by URL
 
@@ -116,35 +116,23 @@ Once configured, the AI has access to Summer Engine's tools. You don't need to m
 - "Run the game and take a screenshot of what the player sees"
 - "Set the main scene to res://main.tscn"
 
-<Tip>
-**Engine tools need the engine.** Open your project in Summer Engine first, or run `npx summer-engine run` from the project directory. Asset, plan, store and publishing tools do not need it.
-</Tip>
-
 ## Troubleshooting
 
 ### "Summer Engine is not running" (`engine_not_running`)
 
-The MCP server can't connect to the engine. Fix:
+<EditorTroubleshooting />
 
-1. Open Summer Engine and load your project
-2. Or run `npx summer-engine run` from the project folder
-3. Wait a few seconds for the engine to start, then try your request again
-
-Every Summer error names its code and one next step (`next`). `not_signed_in`: run `npx -y summer-engine@latest login`. `no_credits`: add credits at `https://www.summerengine.com/studio/credits`. All codes: [How Summer answers](/api-reference/mcp#errors).
+For `not_signed_in`, run `npx -y summer-engine@latest login`. For `no_credits`, [check your balance](https://www.summerengine.com/studio/credits). See [How Summer answers](/api-reference/mcp#errors).
 
 ### MCP server not appearing
 
-- **Check the config path:** `.cursor/mcp.json` must be in the project root (the folder you opened in Cursor)
+- **Config path** — Check `~/.cursor/mcp.json` or `.cursor/mcp.json` in the project root.
 - **Validate JSON:** Use a JSON validator. A single missing comma or extra comma will break it
 - **Restart Cursor:** Fully quit and reopen, not just reload the window
 
 ### Tools return errors
 
-If a specific tool fails, its error names one next step (`next`): do that step. `retry` says if the same call can run again. Common causes:
-
-- **Wrong node path:** Paths use `./` prefix (e.g., `./World/Player`). The root is `./` or `./Root` depending on your scene.
-- **Engine not ready:** Some operations require the game to be stopped. Use `summer_stop` before making scene changes.
-- **Invalid value format:** Properties like `position` need engine string format: `"Vector3(0, 10, 0)"` not `{x: 0, y: 10, z: 0}`. See [Value formats](/mcp/operations/engine#value-formats) for format details.
+Ask your agent to check the operation and its arguments with `editor_help`. If `editor_exec` returns `editor_outcome_unknown`, inspect the project before repeating an edit.
 
 ## Next Steps
 

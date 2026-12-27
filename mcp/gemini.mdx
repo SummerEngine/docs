@@ -6,6 +6,9 @@ icon: "gem"
 "twitter:image": "https://docs.summerengine.com/images/og/mcp-gemini.jpg"
 ---
 
+import EditorCheck from "/snippets/mcp-editor-check.mdx";
+import EditorTroubleshooting from "/snippets/mcp-editor-troubleshooting.mdx";
+
 {/* Do not reintroduce a hardcoded MCP tool count here. The tool list grows every release and a baked-in number has already gone stale twice. */}
 
 ## Summer Engine in Gemini CLI
@@ -21,9 +24,9 @@ Summer ships as a Gemini extension, so setup installs both the MCP bridge and a 
 ## Prerequisites
 
 - **Gemini CLI**: Google's terminal agent
-- **Node.js 22+**: For running the MCP server
-- **Summer Engine**: Open with your project, for engine work only
-- **Sign in once**: `npx -y summer-engine@latest login`. One browser sign-in also connects the store, publishing and Grow tools
+- **Node.js 22+** to run the local MCP server
+- **Summer Editor** with your project open for local editor tools
+- For cloud tools, sign in once with `npx -y summer-engine@latest login`.
 
 ## Configuration
 
@@ -39,39 +42,23 @@ This creates the extension at `~/.gemini/extensions/summer-engine/`. Gemini exte
 
 ### Option 2: Manual configuration
 
-If you prefer to write the file yourself, create `~/.gemini/extensions/summer-engine/gemini-extension.json`:
-
-```json gemini-extension.json
-{
-  "name": "summer",
-  "description": "The game engine built for AI. The Summer Engine MCP server, context primer and game-dev skills.",
-  "contextFileName": "GEMINI.md",
-  "mcpServers": {
-    "summer-engine": {
-      "command": "npx",
-      "args": ["-y", "summer-engine@latest", "mcp"]
-    }
-  }
-}
-```
-
-To preview the exact config without writing files, run:
+To update an existing extension, first preview the manifest for your operating system.
 
 ```bash
 npx -y summer-engine@latest setup gemini --print
 ```
 
+Copy the `summer-engine` entry under `mcpServers` into `~/.gemini/extensions/summer-engine/gemini-extension.json`. Keep the extension name `summer-engine` so it matches the folder. On Windows, the generated entry starts `npx` through `cmd.exe`. For a new installation, use Option 1 to install the context files and skills too.
+
 ### Restart Gemini CLI
 
-Close and restart Gemini CLI so it loads the new extension. The Summer Engine MCP server starts with Gemini; it connects to the engine on the first tool call.
+Close and restart Gemini CLI so it loads the new extension.
 
 ### Verify
 
-In Gemini CLI, list your MCP servers and confirm `summer-engine` appears with its tools. Then try a prompt:
+List the MCP servers in Gemini CLI and confirm that `summer-engine` appears.
 
-- "Use Summer Engine to add a MeshInstance3D with a BoxMesh to the scene"
-
-If the node appears in Summer Engine, the setup is working.
+<EditorCheck />
 
 ## Using Summer Engine with Gemini CLI
 
@@ -83,28 +70,24 @@ Once configured, Gemini can use Summer Engine's tools when you ask for game-rela
 - "Run the game and read the diagnostics"
 - "Set the project's main scene to res://main.tscn"
 
-<Tip>
-**Engine tools need the engine.** Open your project in Summer Engine first, or run `npx summer-engine run` from the project directory. Asset, plan, store and publishing tools do not need it.
-</Tip>
-
 ## Troubleshooting
 
 ### "Summer Engine is not running" (`engine_not_running`)
 
-Start Summer Engine and open your project. The MCP server connects to the engine's local API on port 6550. The engine writes a token to `~/.summer/api-token` when it starts.
+<EditorTroubleshooting />
 
-Every Summer error names its code and one next step (`next`). `not_signed_in`: run `npx -y summer-engine@latest login`. `no_credits`: add credits at `https://www.summerengine.com/studio/credits`. All codes: [How Summer answers](/api-reference/mcp#errors).
+For `not_signed_in`, run `npx -y summer-engine@latest login`. For `no_credits`, [check your balance](https://www.summerengine.com/studio/credits). See [How Summer answers](/api-reference/mcp#errors).
 
 ### Extension not appearing
 
 - **Config path:** Verify `~/.gemini/extensions/summer-engine/gemini-extension.json` exists
 - **JSON validity:** Ensure no trailing commas and valid JSON
 - **Restart:** Fully quit and reopen Gemini CLI
-- **Diagnostics:** Run `npx -y summer-engine@latest doctor` to check the MCP server boot, login, and engine connection
+- **Diagnostics:** Run `npx -y summer-engine@latest doctor` to check MCP startup and login
 
 ### Tools return errors
 
-See [Value formats](/mcp/operations/engine#value-formats) for parameter formats. Common issues: wrong node path format (`./World/Player`), invalid property values (use engine string format like `"Vector3(0, 10, 0)"`), or the game running when scene edits are attempted (stop it first with `summer_stop`).
+Ask your agent to check the operation and its arguments with `editor_help`. If `editor_exec` returns `editor_outcome_unknown`, inspect the project before repeating an edit.
 
 ## Next Steps
 

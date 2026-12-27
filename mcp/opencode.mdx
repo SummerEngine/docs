@@ -6,6 +6,9 @@ icon: "terminal"
 "twitter:image": "https://docs.summerengine.com/images/og/mcp-opencode.jpg"
 ---
 
+import EditorCheck from "/snippets/mcp-editor-check.mdx";
+import EditorTroubleshooting from "/snippets/mcp-editor-troubleshooting.mdx";
+
 {/* Do not reintroduce a hardcoded MCP tool count here. The tool list grows every release and a baked-in number has already gone stale twice. */}
 
 ## Summer Engine in OpenCode
@@ -17,9 +20,9 @@ This guide covers the configuration. Setup takes about a minute.
 ## Prerequisites
 
 - **OpenCode**: The open-source terminal agent
-- **Node.js 22+**: For running the MCP server
-- **Summer Engine**: Open with your project, for engine work only
-- **Sign in once**: `npx -y summer-engine@latest login`. One browser sign-in also connects the store, publishing and Grow tools
+- **Node.js 22+** to run the local MCP server
+- **Summer Editor** with your project open for local editor tools
+- For cloud tools, sign in once with `npx -y summer-engine@latest login`.
 
 ## Configuration
 
@@ -39,7 +42,7 @@ Create or edit your OpenCode config and add the `summer-engine` MCP server. Open
 
 <CodeGroup>
 
-```json New file (opencode.json)
+```json macOS and Linux
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -51,14 +54,13 @@ Create or edit your OpenCode config and add the `summer-engine` MCP server. Open
 }
 ```
 
-```json Adding to existing mcp
+```json Windows
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "other-server": { ... },
     "summer-engine": {
       "type": "local",
-      "command": ["npx", "-y", "summer-engine@latest", "mcp"]
+      "command": ["cmd.exe", "/c", "npx", "-y", "summer-engine@latest", "mcp"]
     }
   }
 }
@@ -74,15 +76,13 @@ npx -y summer-engine@latest setup opencode --print
 
 ### Restart OpenCode
 
-Close and restart OpenCode so it loads the new config. The Summer Engine MCP server starts with OpenCode; it connects to the engine on the first tool call.
+Close and restart OpenCode so it loads the new config.
 
 ### Verify
 
-List your MCP servers in OpenCode and confirm `summer-engine` appears with its tools. Then try a prompt:
+List the MCP servers in OpenCode and confirm that `summer-engine` appears.
 
-- "Use Summer Engine to add a MeshInstance3D with a BoxMesh to the scene"
-
-If the node appears in Summer Engine, the setup is working.
+<EditorCheck />
 
 ## Using Summer Engine with OpenCode
 
@@ -94,28 +94,24 @@ Once configured, OpenCode can use Summer Engine's tools when you ask for game-re
 - "Run the game and read the diagnostics"
 - "Set the project's main scene to res://main.tscn"
 
-<Tip>
-**Engine tools need the engine.** Open your project in Summer Engine first, or run `npx summer-engine run` from the project directory. Asset, plan, store and publishing tools do not need it.
-</Tip>
-
 ## Troubleshooting
 
 ### "Summer Engine is not running" (`engine_not_running`)
 
-Start Summer Engine and open your project. The MCP server connects to the engine's local API on port 6550. The engine writes a token to `~/.summer/api-token` when it starts.
+<EditorTroubleshooting />
 
-Every Summer error names its code and one next step (`next`). `not_signed_in`: run `npx -y summer-engine@latest login`. `no_credits`: add credits at `https://www.summerengine.com/studio/credits`. All codes: [How Summer answers](/api-reference/mcp#errors).
+For `not_signed_in`, run `npx -y summer-engine@latest login`. For `no_credits`, [check your balance](https://www.summerengine.com/studio/credits). See [How Summer answers](/api-reference/mcp#errors).
 
 ### MCP server not appearing
 
-- **Config path:** Verify the config exists at `~/.config/opencode/opencode.json` (or `opencode.json` in the project root for project scope)
+- **Config path** — Check `%APPDATA%\opencode\opencode.json` on Windows or `~/.config/opencode/opencode.json` on macOS and Linux. For project scope, check `opencode.json` in the project root.
 - **JSON validity:** Ensure no trailing commas and valid JSON
 - **Restart:** Fully quit and reopen OpenCode
-- **Diagnostics:** Run `npx -y summer-engine@latest doctor` to check the MCP server boot, login, and engine connection
+- **Diagnostics:** Run `npx -y summer-engine@latest doctor` to check MCP startup and login
 
 ### Tools return errors
 
-See [Value formats](/mcp/operations/engine#value-formats) for parameter formats. Common issues: wrong node path format (`./World/Player`), invalid property values (use engine string format like `"Vector3(0, 10, 0)"`), or the game running when scene edits are attempted (stop it first with `summer_stop`).
+Ask your agent to check the operation and its arguments with `editor_help`. If `editor_exec` returns `editor_outcome_unknown`, inspect the project before repeating an edit.
 
 ## Next Steps
 

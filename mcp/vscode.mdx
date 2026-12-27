@@ -6,6 +6,9 @@ icon: "square-code"
 "twitter:image": "https://docs.summerengine.com/images/og/mcp-vscode.jpg"
 ---
 
+import EditorCheck from "/snippets/mcp-editor-check.mdx";
+import EditorTroubleshooting from "/snippets/mcp-editor-troubleshooting.mdx";
+
 {/* Do not reintroduce a hardcoded MCP tool count here. The tool list grows every release and a baked-in number has already gone stale twice. */}
 
 ## Summer Engine in VS Code and GitHub Copilot
@@ -21,9 +24,9 @@ This guide covers both **VS Code** (with Copilot or other AI extensions) and **G
 ## Prerequisites
 
 - **VS Code**: With GitHub Copilot (agent mode) or another MCP-aware AI extension
-- **Node.js 22+**: For running the MCP server
-- **Summer Engine**: Open with your project, for engine work only
-- **Sign in once**: `npx -y summer-engine@latest login`. One browser sign-in also connects the store, publishing and Grow tools
+- **Node.js 22+** to run the local MCP server
+- **Summer Editor** with your project open for local editor tools
+- For cloud tools, sign in once with `npx -y summer-engine@latest login`.
 
 ## Configuration
 
@@ -40,26 +43,27 @@ Create `.vscode/mcp.json` in your project root, or open the user config via **MC
 
 <CodeGroup>
 
-```json New file (.vscode/mcp.json)
+```json macOS and Linux
 {
   "servers": {
     "summer-engine": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "summer-engine@latest", "mcp"]
+      "args": ["-y", "summer-engine@latest", "mcp"],
+      "env": { "SUMMER_PROFILE": "engine" }
     }
   }
 }
 ```
 
-```json Adding to existing servers
+```json Windows
 {
   "servers": {
-    "other-server": { ... },
     "summer-engine": {
       "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "summer-engine@latest", "mcp"]
+      "command": "cmd.exe",
+      "args": ["/c", "npx", "-y", "summer-engine@latest", "mcp"],
+      "env": { "SUMMER_PROFILE": "engine" }
     }
   }
 }
@@ -68,7 +72,7 @@ Create `.vscode/mcp.json` in your project root, or open the user config via **MC
 </CodeGroup>
 
 <Tip>
-**Alternative:** Use **MCP: Add Server** from the Command Palette for a guided setup. Choose "Standard I/O" and enter `npx -y summer-engine@latest mcp` as the command.
+For guided setup, choose **MCP: Add Server** from the Command Palette and select **Standard I/O**. Use `cmd.exe /c npx -y summer-engine@latest mcp` on Windows or `npx -y summer-engine@latest mcp` on macOS and Linux.
 </Tip>
 
 <Note>
@@ -77,15 +81,13 @@ Create `.vscode/mcp.json` in your project root, or open the user config via **MC
 
 ### Step 3: Restart VS Code
 
-Close and reopen VS Code (or reload the window) so it loads the new MCP config. The Summer Engine MCP server starts when VS Code starts; it connects to the engine on the first tool call.
+Close and reopen VS Code (or reload the window) so it loads the new MCP config.
 
 ### Step 4: Verify
 
-1. Run **MCP: List Servers** from the Command Palette
-2. You should see **summer-engine** listed, with its tools available
-3. Try a prompt in Copilot Chat: "Use Summer Engine to add a MeshInstance3D with a BoxMesh to the scene"
+Run **MCP: List Servers** from the Command Palette. Start `summer-engine` if needed, then open Copilot Chat in Agent mode.
 
-If the node appears in Summer Engine, the setup is working.
+<EditorCheck />
 
 ## Cloud work only: connect by URL
 
@@ -114,17 +116,13 @@ Once configured, the AI can use Summer Engine's tools when you ask for game-rela
 - "Run the game and capture a screenshot"
 - "Set the project's main scene to res://main.tscn"
 
-<Tip>
-**Engine tools need the engine.** Open your project in Summer Engine first, or run `npx summer-engine run` from the project directory. Asset, plan, store and publishing tools do not need it.
-</Tip>
-
 ## Troubleshooting
 
 ### "Summer Engine is not running" (`engine_not_running`)
 
-Start Summer Engine and open your project. The MCP server connects to the engine's local API on port 6550. The engine writes a token to `~/.summer/api-token` when it starts.
+<EditorTroubleshooting />
 
-Every Summer error names its code and one next step (`next`). `not_signed_in`: run `npx -y summer-engine@latest login`. `no_credits`: add credits at `https://www.summerengine.com/studio/credits`. All codes: [How Summer answers](/api-reference/mcp#errors).
+For `not_signed_in`, run `npx -y summer-engine@latest login`. For `no_credits`, [check your balance](https://www.summerengine.com/studio/credits). See [How Summer answers](/api-reference/mcp#errors).
 
 ### MCP server not appearing
 
@@ -134,7 +132,7 @@ Every Summer error names its code and one next step (`next`). `not_signed_in`: r
 
 ### Tools return errors
 
-See [Value formats](/mcp/operations/engine#value-formats) for parameter formats. Common issues: wrong node path format (`./World/Player`), invalid property values (use engine string format like `"Vector3(0, 10, 0)"`), or the game running when scene edits are attempted (stop it first with `summer_stop`).
+Ask your agent to check the operation and its arguments with `editor_help`. If `editor_exec` returns `editor_outcome_unknown`, inspect the project before repeating an edit.
 
 ## Next Steps
 

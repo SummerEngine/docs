@@ -1,7 +1,7 @@
 ---
 title: "Summer Engine Changelog"
 sidebarTitle: "Changelog"
-description: "Every Summer Engine release, newest first: the desktop editor for macOS, Windows and Linux, the summer-engine MCP and CLI, and the Summer SDK."
+description: "Read release notes for Summer Editor on macOS, Windows and Linux, the summer-engine MCP and CLI, and the Summer SDK."
 icon: "history"
 "og:image": "https://docs.summerengine.com/images/og/changelog-overview.jpg"
 "twitter:image": "https://docs.summerengine.com/images/og/changelog-overview.jpg"
@@ -9,7 +9,219 @@ icon: "history"
 
 {/* Authors: Review entries using the public release notes standard at https://github.com/SummerEngine/summer/blob/main/docs/PUBLIC_RELEASE_NOTES.md */}
 
-Every Summer release, newest first: the Summer desktop app, the `summer-engine` MCP and CLI, and the Summer SDK. Filter by tag to see one of them.
+Filter by tag to see releases for Summer Editor, the `summer-engine` MCP and CLI, or the Summer SDK. The newest releases appear first.
+
+<Update label="Desktop 1.0.44" description="December 15, 2026" tags={["Desktop app"]}>
+
+## Keep a different workspace layout in each tab
+
+Drag the **Stage** header to the right edge of a chat to put the game beside it. Drag the **Board** header to the top bar to give the Board its own tab. Summer Editor restores the layouts when you reopen the project.
+
+[Full 1.0.44 release notes](https://www.summerengine.com/changelog/1.0.44)
+
+</Update>
+
+<Update label="Desktop 1.0.42" description="December 14, 2026" tags={["Desktop app"]}>
+
+## Keep your own file edits when rolling back a chat
+
+Choose **Roll back changes** to restore verified agent edits from the selected turn onward and keep the conversation. **Rewind** restores the same files and removes those turns. Both leave your own edits and shell changes on disk. If Summer can’t verify a checkpoint, it stops before writing.
+
+[Full 1.0.42 release notes](https://www.summerengine.com/changelog/1.0.42)
+
+</Update>
+
+<Update label="Desktop 1.0.40" description="December 14, 2026" tags={["Desktop app"]}>
+
+## Browse all the images from a chat
+
+Open a generated image to browse the other images from that conversation. Completed images remain available if a batch hits a limit. You can also paste a screenshot directly into project chat.
+
+[Full 1.0.40 release notes](https://www.summerengine.com/changelog/1.0.40)
+
+</Update>
+
+<Update label="Desktop 1.0.37" description="December 13, 2026" tags={["Desktop app"]}>
+
+## Reopen the right project after a restart
+
+If the saved project folder goes offline, chat pauses. Reconnect the original folder and restart Summer to resume. If you moved the game, choose **Open Local Folder…** at its new location and start a new chat.
+
+[Full 1.0.37 release notes](https://www.summerengine.com/changelog/1.0.37)
+
+</Update>
+
+<Update label="Desktop 1.0.34" description="December 13, 2026" tags={["Desktop app"]}>
+
+## Keep a voice call going while your agent works
+
+Ask Summer Voice to send a task to the agent in your selected chat. You can switch away from that chat and still hear the result.
+
+[Full 1.0.34 release notes](https://www.summerengine.com/changelog/1.0.34)
+
+</Update>
+
+<Update label="MCP and CLI 4.10.0" description="December 13, 2026" tags={["MCP and CLI"]}>
+
+## Connect an external agent to Summer Editor
+
+With Node.js 22 or newer, run `npx -y summer-engine@4.10.0 setup codex --yes` to set up the standalone MCP server for Codex. Run `npx -y summer-engine@4.10.0 login` to generate assets even when the editor is closed.
+
+Open Summer Editor during the same session. Your agent can use `editor_help` to find an operation and `editor_exec` to run it. The assets-only profile stays limited to cloud tools.
+
+[summer-engine 4.10.0 on npm](https://www.npmjs.com/package/summer-engine/v/4.10.0)
+
+</Update>
+
+<Update label="Desktop 1.0.33" description="December 13, 2026" tags={["Desktop app"]}>
+
+## Archive a project and keep its chats
+
+Hover over a project in the sidebar and choose **Archive Project**. The project leaves your main list and keeps its files and chats. Open **Archived** and choose **Unarchive Project** to bring it back.
+
+[Full 1.0.33 release notes](https://www.summerengine.com/changelog/1.0.33)
+
+</Update>
+
+<Update label="Desktop 1.0.32" description="December 13, 2026" tags={["Desktop app"]}>
+
+## Find a chat while the other computer is offline
+
+Expand a computer in the sidebar to see its last saved project and chat names. You can send another message once that computer reconnects and confirms the selected chat.
+
+[Full 1.0.32 release notes](https://www.summerengine.com/changelog/1.0.32)
+
+</Update>
+
+<Update label="Desktop 1.0.31" description="December 12, 2026" tags={["Desktop app"]}>
+
+## Send a task to your chat by voice
+
+Select the waveform in a chat and describe a change. Summer reads the proposed task aloud. Say “send it” to pass the task to that chat.
+
+[Full 1.0.31 release notes](https://www.summerengine.com/changelog/1.0.31)
+
+</Update>
+
+<Update label="Desktop 1.0.30" description="December 12, 2026" tags={["Desktop app"]}>
+
+## Build a release ZIP for Summer Games
+
+Open **Publish → Export build** in a native Summer project to create a local ZIP. Upload it in Studio to review visibility and confirm publication.
+
+[Full 1.0.30 release notes](https://www.summerengine.com/changelog/1.0.30)
+
+</Update>
+
+<Update label="Desktop 1.0.29" description="December 12, 2026" tags={["Desktop app"]}>
+
+## Talk to Summer without posting to chat
+
+Choose **Talk** in Summer Voice to hear a spoken answer without adding messages to the thread. Choose **Dictate** to put the words in your draft for review.
+
+[Full 1.0.29 release notes](https://www.summerengine.com/changelog/1.0.29)
+
+</Update>
+
+<Update label="Desktop 1.0.28" description="December 12, 2026" tags={["Desktop app"]}>
+
+## Open a game or chat by name
+
+Ask Summer to find a game on your computer and open it in the sidebar. You can also ask to open a chat by title without sending a message.
+
+[Full 1.0.28 release notes](https://www.summerengine.com/changelog/1.0.28)
+
+</Update>
+
+<Update label="Desktop 1.0.27" description="December 12, 2026" tags={["Desktop app"]}>
+
+## Dictate a draft or call Summer in the editor
+
+Check your microphone in Summer Voice, then start a workspace call. Say “Summer, open Files” or “Summer, show Stage” to switch views in the current chat.
+
+[Full 1.0.27 release notes](https://www.summerengine.com/changelog/1.0.27)
+
+</Update>
+
+<Update label="Desktop 1.0.26" description="December 12, 2026" tags={["Desktop app"]}>
+
+## Protect work in the old restored-chats folder
+
+Copy any work in `restored-chats` to a separate folder before opening versions 1.0.24-beta.4 through 1.0.26-beta.1. Those builds could delete it at startup. Summer Studio Editor 1.0.26 keeps those files and their chat history. It cannot recover files already deleted.
+
+[Full 1.0.26 release notes](https://www.summerengine.com/changelog/1.0.26)
+
+</Update>
+
+<Update label="Desktop 1.0.25" description="December 11, 2026" tags={["Desktop app"]}>
+
+## See project images in chat replies
+
+When Summer links to an image in your project, the reply shows the image inline. Click a code file link to open it in the editor.
+
+[Full 1.0.25 release notes](https://www.summerengine.com/changelog/1.0.25)
+
+</Update>
+
+<Update label="Desktop 1.0.24" description="December 11, 2026" tags={["Desktop app"]}>
+
+## Choose textures and tile sets in the Inspector
+
+Select a `Sprite2D` and click **Texture** to browse project thumbnails. For a `TileMapLayer`, use **Tile Set** to load an existing tile set.
+
+[Full 1.0.24 release notes](https://www.summerengine.com/changelog/1.0.24)
+
+</Update>
+
+<Update label="Desktop 1.0.23" description="December 11, 2026" tags={["Desktop app"]}>
+
+## See what Summer is doing in chat
+
+Follow a running step in plain language, see how long it has taken and open it to inspect the command and its output.
+
+[Full 1.0.23 release notes](https://www.summerengine.com/changelog/1.0.23)
+
+</Update>
+
+<Update label="Desktop 1.0.22" description="December 11, 2026" tags={["Desktop app"]}>
+
+## Find and add a child node by name
+
+In **Files → Scene**, click **+** or right-click a node and choose **Add Child Node**. Search by name or browse 2D, 3D, UI and General nodes.
+
+[Full 1.0.22 release notes](https://www.summerengine.com/changelog/1.0.22)
+
+</Update>
+
+<Update label="Desktop 1.0.21" description="December 11, 2026" tags={["Desktop app"]}>
+
+## Paint a 2D map in Summer Studio Editor
+
+Open a native Summer scene in 2D and select a `TileMapLayer`. Pick a tile and drag to paint. Press **B** to preview a bucket fill, then click to apply it.
+
+[Full 1.0.21 release notes](https://www.summerengine.com/changelog/1.0.21)
+
+</Update>
+
+<Update label="Desktop 1.0.20" description="December 11, 2026" tags={["Desktop app"]}>
+
+## Scroll long lists without rows shrinking
+
+Expand a deep Scene tree or open a folder with hundreds of files. Each row stays tall enough to read and select.
+
+[Full 1.0.20 release notes](https://www.summerengine.com/changelog/1.0.20)
+
+</Update>
+
+<Update label="Desktop 1.0.19" description="December 11, 2026" tags={["Desktop app"]}>
+
+## Tune exported variables in the Inspector
+
+Expose movement speed with `@export` in GDScript. Select the node and drag the number up or down in **Inspector → Tuning**. No special export group is required.
+
+[Full 1.0.19 release notes](https://www.summerengine.com/changelog/1.0.19)
+
+</Update>
 
 <Update label="Desktop 1.0.18" description="December 10, 2026" tags={["Desktop app"]}>
 

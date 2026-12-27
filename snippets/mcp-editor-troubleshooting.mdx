@@ -1,0 +1,6 @@
+In `summer-engine@4.10.0`, `summer doctor` and `summer_get_project_context` can report the older engine as offline while Summer Editor is open. Use `editor_help` and `editor_exec` to check the editor. The local server finds it automatically. You don't need to set a port or copy a token.
+
+- **Missing editor tools** — Use the local v4 server with the `full` or `engine` profile. The hosted server and the `assets` profile omit editor tools.
+- **`editor_unavailable`** — Run the local server and Summer Editor on the same machine under the same user account, then retry `editor_help`.
+- **`editor_project_unavailable`** — Open the project that matches your workspace folder or `--project` path in Summer Editor.
+- **`editor_target_unavailable`** — The session targets an older engine instance. Start a separate editor session without `--instance`.
