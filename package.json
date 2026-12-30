@@ -6,7 +6,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "check": "npm run check:compatibility && npm run check:reference && npm run check:skills && npm run check:api && npm run check:language && npm run check:capabilities && npm run check:policy-fixtures && npm run check:routes && node scripts/check-docs.mjs",
+    "check": "node --test scripts/sync-editor-changelog.test.mjs && npm run check:compatibility && npm run check:reference && npm run check:skills && npm run check:api && npm run check:language && npm run check:capabilities && npm run check:policy-fixtures && npm run check:routes && node scripts/check-docs.mjs",
     "check:api": "node scripts/api/generate.mjs --check",
     "check:capabilities": "node scripts/check-capabilities.mjs",
     "check:policy-fixtures": "node scripts/check-policy-fixtures.mjs",
@@ -21,6 +21,7 @@
     "generate:reference": "node scripts/reference/generate.mjs",
     "generate:routes": "node scripts/check-routes.mjs --write",
     "generate:skills": "node scripts/skills/generate.mjs",
+    "sync:editor-notes": "node scripts/sync-editor-changelog.mjs",
     "sync:api": "node scripts/api/sync.mjs",
     "sync:reference": "node scripts/reference/sync.mjs",
     "sync:skills": "node scripts/skills/sync.mjs"

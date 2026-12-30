@@ -42,6 +42,10 @@ View your local preview at `http://localhost:3000`.
 
 Use the [public release notes standard](https://github.com/SummerEngine/summer/blob/main/docs/PUBLIC_RELEASE_NOTES.md) when editing [the release timeline](changelog/overview.mdx). Check desktop details against the [versioned website entries](https://www.summerengine.com/changelog) and CLI details against the [package changelog](https://github.com/SummerEngine/summer/blob/main/CHANGELOG.md).
 
+For stable Editor releases and corrections, run `npm run sync:editor-notes` to compare the timeline with the [published notes](https://releases.summer.games/editor/stable/changelog.json). To update this checkout, run `npm run sync:editor-notes -- --write`. Review `git diff -- changelog/overview.mdx`, run the sync again to verify a clean result and check the version links on the website before publishing Docs. The command never publishes anything.
+
+The sync reads only stable public data. If the feed is unavailable or disagrees with the [current Editor release](https://releases.summer.games/editor/stable/latest.json), leave the timeline in place and check publication. Correct wording at the release source first. The timeline keeps the date of an existing entry, other products and historical versions absent from the feed.
+
 ## Publishing changes
 
 Documentation changes are deployed automatically after pushing to the main branch.
